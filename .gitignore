@@ -1,0 +1,9 @@
+languages/
+mu-plugins/
+plugins/*
+upgrade/
+upgrade-temp-backup/
+uploads/
+node_modules/
+
+!plugins/dynamic-tag-cloud/

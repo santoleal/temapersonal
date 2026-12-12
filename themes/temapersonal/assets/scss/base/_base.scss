@@ -1,0 +1,173 @@
+/*///////////////////////////
+/// CONTENEDORES
+///////////////////////////*/
+
+// importación mixins
+@use '../abstracts/mixins' as mixins;
+
+// importo variables
+@use '../abstracts/variables' as vars;
+
+// Importo una librería genérica, para usar recurso, en nueva versión scss
+@use 'sass:math';
+
+#page {
+    margin-top: 8.7rem;
+}
+
+.contenedor {
+    width:100%;
+    height: 100%;
+
+    &__simple {
+        margin: auto !important;
+        text-align: center;    
+    }
+
+    &__centrado {
+        @include mixins.bg--general;
+        margin: auto !important;
+        text-align: center;    
+    }
+    
+    &__fondo {
+        @include mixins.bg--general;
+        background-image: url(../img/f_leal_1.webp);
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        padding-top: 2rem;     
+    }
+
+    @each $pagina in vars.$paginas {
+        $total--bgimg: 4;
+        $random-index: math.random($total--bgimg);
+        &__#{$pagina} {
+            @include mixins.bg--general;
+            background-image: url(../img/f_leal_#{$random-index}.webp);
+            background-attachment: fixed;
+        }
+    
+    }
+    
+
+    &__principal {
+        @include mixins.bg--general;
+        @extend .contenedor;
+
+    }
+
+
+
+/* SECCIONES INFERIORES */
+
+    &__secundario {
+    @include mixins.bg--general;
+    margin-bottom: 40px;
+    margin-top: 40px !important;
+    }
+
+
+
+/* RECUADRO CON INFORMACIÓN DESTACADA */
+
+    &__destacado {
+        @include mixins.bg--general;
+
+        background-color: #000000c5;
+        border-radius: 20px;
+        padding: 20px 10px;
+        // margin: 0 5px 10px 0;
+        text-align: center;
+
+            &:hover {
+            background-color: brown;
+            color: indianred; 
+            }
+
+            a {
+            color: rgb(221, 221, 221);
+            text-decoration: none;
+            }
+
+            a:hover {
+            color: yellow;
+            font-weight: bold;
+            text-decoration: underline;
+            }
+
+            h1:hover {
+            color: white;
+            font-weight: bold;
+            }
+
+            h2:hover {
+            color: white;
+            font-weight: bold;
+
+            }
+            h3:hover {
+            color: yellow;
+            }
+
+            h4:hover {
+            color: yellow;
+            }
+
+            h5:hover {
+            color: yellow;
+            }
+
+        }
+
+
+// DE LAS ETIQUETAS DE PÁGINA PRINCIPAL
+
+    &__etiquetas {
+        /* Tus clases existentes, ajustando si es necesario */
+        background-color: rgb(39 220 255 / 17%);
+        border-radius: 360px;
+        padding: 20px 10px;
+        // margin: 5rem;
+        max-height: 70px;
+        text-align: center;
+        /*Para transición suave con hover:*/
+        overflow: hidden;
+        transition: max-height 0.5s ease-in-out;
+        /* Las reglas de position absoluta, right y transform, las mantienes si quieres ese efecto */
+        // position: absolute;
+        // right: 0;
+        // transform: translateY(-10%);
+        /* Si quieres que esta posición sea relativa en pantallas pequeñas, ajusta en media query */
+
+        &:hover {
+            background-color: rgb(28 162 162 / 98%);
+            max-height: 700px;
+        }
+    }
+
+    // Sticky de escritorio: la nube de etiquetas permanece fija mientras
+    // se recorre el destacado, hasta llegar al final de su texto.
+    @media (min-width: 992px) {
+        &__etiquetas {
+            align-self: flex-start; // evita el stretch del flex row (sin esto no hace sticky)
+            position: sticky;
+            top: 9rem; // deja libre el header fijo (8.7rem) + pequeño margen
+        }
+    }
+
+    &__blog {
+        margin-top: 10rem !important;
+    }
+
+
+}
+
+
+#contenedor__tecnologias {
+    margin: 0px;
+    border: 10px solid #000000;
+}
+
+
+

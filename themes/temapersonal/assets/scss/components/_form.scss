@@ -1,0 +1,91 @@
+/* FORMULARIO DE CONTACTO*/
+
+// importación mixins
+@use '../abstracts/mixins' as mixins;
+
+// importo variables
+@use '../abstracts/variables' as vars;
+
+
+
+
+.contact_form{  
+    width: 460px; 
+    margin: 20px auto;
+    border-radius: 10px;  
+    padding: 10px 30px;
+    background-color: #fbfbfb;
+    box-sizing: border-box; 
+
+
+    & .formulario {
+      outline:0;
+      padding-top: 10px;
+      }
+
+    & input, & textarea {
+      @include mixins.contacto_cajas;
+      &:focus {
+        border: 1px solid #97d848;
+        }
+      }
+
+    & textarea {
+      min-height: 100px;
+      max-height: 200px;
+      max-width: 100%;
+      }
+
+    & label {
+      display: block; 
+      float: center;
+      color: brown;  
+      }
+
+    & .aviso{
+        font-size: 13px;  
+        color: #0e0e0e;  
+      }
+
+
+    & button{
+        height: 45px; 
+        padding: 10px;   
+        margin: 10px auto;  
+        text-transform: uppercase;
+        font-weight:bold;
+        background-color: brown; 
+        border-color: brown 1px solid;  
+        border-radius: 10px;  
+        width: 100%;   
+        cursor: pointer;
+
+        &:hover {
+          background-color: rgb(88, 37, 37);
+        }
+    
+        & p{
+            color: #fff; 
+        }
+    }
+
+    & span{
+      color: brown; 
+    }
+
+  }
+
+  
+  
+  
+  
+
+  
+  
+
+
+
+
+
+
+  

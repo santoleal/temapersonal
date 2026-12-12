@@ -1,0 +1,44 @@
+@charset "UTF-8";
+
+////// El Main.scss es lo que permite centralizar todos los estilos trabajados en CSS, de forma parcelada. 
+////// Una vez importados (con la nueva referencia @use), se translada todo a la hoja de estilo determinada.
+/// La configuración de este proyecto compila y conecta estas rutas: assets/scss/main.scss to assets/css/style.css. 
+
+// 1. Abstract: Configuration and helpers
+@use './abstracts/variables';
+@use './abstracts/functions';
+@use './abstracts/mixins' as mixins;
+
+// 2. Vendors
+@use './vendors/normalize';
+@use './vendors/modificaciones' as mod;
+
+// 3. Base stuff
+@use './base/base' as bas;
+@use './base/fonts';
+@use './base/typography';
+
+// 4. Layout-related sections
+@use './layout/header';
+@use './layout/footer';
+
+// 5. Components
+@use './components/button';
+@use './components/form';
+@use './components/content';
+
+// 6. Page-specific styles
+@use './pages/home';
+@use './pages/academica';
+@use './pages/tecnologias';
+@use './pages/servicios';
+@use './pages/blog';
+@use './pages/cv';
+@use './pages/lector';
+
+// 7. Themes
+@use './themes/responsive';
+
+
+ 
+

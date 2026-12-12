@@ -1,0 +1,2282 @@
+@charset "UTF-8";
+/* Variables Fuentes */
+/* Variables Fondos */
+/*Listado de Páginas*/
+/*Colores Menú */
+.contenedor__cv details summary {
+  list-style-position: outside;
+  padding-inline-start: 1.2rem;
+}
+.contenedor__cv details summary::marker {
+  content: "▸";
+  color: currentcolor;
+}
+.contenedor__cv details summary > * {
+  display: inline;
+}
+
+/*///////////////////////////
+/// ESTILOS ACTUALIZADOS PARA RESETEAR CSS (NORMALIZE)
+///////////////////////////*/
+/*! normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css */
+/* Document
+   ========================================================================== */
+/**
+ * 1. Correct the line height in all browsers.
+ * 2. Prevent adjustments of font size after orientation changes in iOS.
+ */
+html {
+  line-height: 1.15; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+}
+
+/* Sections
+   ========================================================================== */
+/**
+ * Remove the margin in all browsers.
+ */
+body {
+  margin: 0;
+}
+
+/**
+ * Render the `main` element consistently in IE.
+ */
+main {
+  display: block;
+}
+
+/**
+ * Correct the font size and margin on `h1` elements within `section` and
+ * `article` contexts in Chrome, Firefox, and Safari.
+ */
+h1 {
+  font-size: 2em;
+  margin: 0.67em 0;
+}
+
+/* Grouping content
+   ========================================================================== */
+/**
+ * 1. Add the correct box sizing in Firefox.
+ * 2. Show the overflow in Edge and IE.
+ */
+hr {
+  box-sizing: content-box; /* 1 */
+  height: 0; /* 1 */
+  overflow: visible; /* 2 */
+}
+
+/**
+ * 1. Correct the inheritance and scaling of font size in all browsers.
+ * 2. Correct the odd `em` font sizing in all browsers.
+ */
+pre {
+  font-family: monospace, monospace; /* 1 */
+  font-size: 1em; /* 2 */
+}
+
+/* Text-level semantics
+   ========================================================================== */
+/**
+ * Remove the gray background on active links in IE 10.
+ */
+a {
+  background-color: transparent;
+}
+
+/**
+ * 1. Remove the bottom border in Chrome 57-
+ * 2. Add the correct text decoration in Chrome, Edge, IE, Opera, and Safari.
+ */
+abbr[title] {
+  border-bottom: none; /* 1 */
+  text-decoration: underline; /* 2 */
+  text-decoration: underline dotted; /* 2 */
+}
+
+/**
+ * Add the correct font weight in Chrome, Edge, and Safari.
+ */
+b,
+strong {
+  font-weight: bolder;
+}
+
+/**
+ * 1. Correct the inheritance and scaling of font size in all browsers.
+ * 2. Correct the odd `em` font sizing in all browsers.
+ */
+code,
+kbd,
+samp {
+  font-family: monospace, monospace; /* 1 */
+  font-size: 1em; /* 2 */
+}
+
+/**
+ * Add the correct font size in all browsers.
+ */
+small {
+  font-size: 80%;
+}
+
+/**
+ * Prevent `sub` and `sup` elements from affecting the line height in
+ * all browsers.
+ */
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/* Embedded content
+   ========================================================================== */
+/**
+ * Remove the border on images inside links in IE 10.
+ */
+img {
+  border-style: none;
+}
+
+/* Forms
+   ========================================================================== */
+/**
+ * 1. Change the font styles in all browsers.
+ * 2. Remove the margin in Firefox and Safari.
+ */
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  line-height: 1.15; /* 1 */
+  margin: 0; /* 2 */
+}
+
+/**
+ * Show the overflow in IE.
+ * 1. Show the overflow in Edge.
+ */
+button,
+input { /* 1 */
+  overflow: visible;
+}
+
+/**
+ * Remove the inheritance of text transform in Edge, Firefox, and IE.
+ * 1. Remove the inheritance of text transform in Firefox.
+ */
+button,
+select { /* 1 */
+  text-transform: none;
+}
+
+/**
+ * Correct the inability to style clickable types in iOS and Safari.
+ */
+button,
+[type=button],
+[type=reset],
+[type=submit] {
+  -webkit-appearance: button;
+}
+
+/**
+ * Remove the inner border and padding in Firefox.
+ */
+button::-moz-focus-inner,
+[type=button]::-moz-focus-inner,
+[type=reset]::-moz-focus-inner,
+[type=submit]::-moz-focus-inner {
+  border-style: none;
+  padding: 0;
+}
+
+/**
+ * Restore the focus styles unset by the previous rule.
+ */
+button:-moz-focusring,
+[type=button]:-moz-focusring,
+[type=reset]:-moz-focusring,
+[type=submit]:-moz-focusring {
+  outline: 1px dotted ButtonText;
+}
+
+/**
+ * Correct the padding in Firefox.
+ */
+fieldset {
+  padding: 0.35em 0.75em 0.625em;
+}
+
+/**
+ * 1. Correct the text wrapping in Edge and IE.
+ * 2. Correct the color inheritance from `fieldset` elements in IE.
+ * 3. Remove the padding so developers are not caught out when they zero out
+ *    `fieldset` elements in all browsers.
+ */
+legend {
+  box-sizing: border-box; /* 1 */
+  color: inherit; /* 2 */
+  display: table; /* 1 */
+  max-width: 100%; /* 1 */
+  padding: 0; /* 3 */
+  white-space: normal; /* 1 */
+}
+
+/**
+ * Add the correct vertical alignment in Chrome, Firefox, and Opera.
+ */
+progress {
+  vertical-align: baseline;
+}
+
+/**
+ * Remove the default vertical scrollbar in IE 10+.
+ */
+textarea {
+  overflow: auto;
+}
+
+/**
+ * 1. Add the correct box sizing in IE 10.
+ * 2. Remove the padding in IE 10.
+ */
+[type=checkbox],
+[type=radio] {
+  box-sizing: border-box; /* 1 */
+  padding: 0; /* 2 */
+}
+
+/**
+ * Correct the cursor style of increment and decrement buttons in Chrome.
+ */
+[type=number]::-webkit-inner-spin-button,
+[type=number]::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/**
+ * 1. Correct the odd appearance in Chrome and Safari.
+ * 2. Correct the outline style in Safari.
+ */
+[type=search] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/**
+ * Remove the inner padding in Chrome and Safari on macOS.
+ */
+[type=search]::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/**
+ * 1. Correct the inability to style clickable types in iOS and Safari.
+ * 2. Change font properties to `inherit` in Safari.
+ */
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/* Interactive
+   ========================================================================== */
+/*
+ * Add the correct display in Edge, IE 10+, and Firefox.
+ */
+details {
+  display: block;
+}
+
+/*
+ * Add the correct display in all browsers.
+ */
+summary {
+  display: list-item;
+}
+
+/* Misc
+   ========================================================================== */
+/**
+ * Add the correct display in IE 10+.
+ */
+template {
+  display: none;
+}
+
+/**
+ * Add the correct display in IE 10.
+ */
+[hidden] {
+  display: none;
+}
+
+/*///////////////////////////
+/// MODIFICACIONES A ESTILOS BOOTSTRAP
+///////////////////////////*/
+/* TARJETAS DE EXPERIENCIAS */
+.card:hover {
+  background-color: bisque;
+}
+
+.list-group-item {
+  margin: 10px;
+}
+.list-group-item:hover {
+  background-color: rgba(255, 255, 0, 0.3490196078);
+  border-radius: 5px;
+  font-weight: bolder;
+  color: chocolate;
+}
+.list-group-item p {
+  /* width: 50%; */
+  /* margin-top: 20px; */
+}
+
+.navbar-collapse {
+  margin-top: 10px !important;
+}
+
+.nav-link.active, .nav-link.hover {
+  background-color: #830c0c;
+  color: white;
+  border-image: linear-gradient(45deg, rgb(143, 55, 0), #ffc107) 1;
+  border: 1px solid;
+  border-radius: 3px;
+  color: white !important;
+}
+
+/*///////////////////////////
+/// CONTENEDORES
+///////////////////////////*/
+#page {
+  margin-top: 8.7rem;
+}
+
+.contenedor, .contenedor__principal {
+  width: 100%;
+  height: 100%;
+  /* SECCIONES INFERIORES */
+  /* RECUADRO CON INFORMACIÓN DESTACADA */
+}
+.contenedor__simple {
+  margin: auto !important;
+  text-align: center;
+}
+.contenedor__centrado {
+  margin: 0 auto;
+  padding: 5rem 1em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  margin: auto !important;
+  text-align: center;
+}
+.contenedor__fondo {
+  margin: 0 auto;
+  padding: 5rem 1em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-image: url(../img/f_leal_1.webp);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  padding-top: 2rem;
+}
+.contenedor__home {
+  margin: 0 auto;
+  padding: 5rem 1em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-image: url(../img/f_leal_1.webp);
+  background-attachment: fixed;
+}
+.contenedor__laboral {
+  margin: 0 auto;
+  padding: 5rem 1em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-image: url(../img/f_leal_1.webp);
+  background-attachment: fixed;
+}
+.contenedor__academica {
+  margin: 0 auto;
+  padding: 5rem 1em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-image: url(../img/f_leal_3.webp);
+  background-attachment: fixed;
+}
+.contenedor__tecnologia {
+  margin: 0 auto;
+  padding: 5rem 1em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-image: url(../img/f_leal_4.webp);
+  background-attachment: fixed;
+}
+.contenedor__blog {
+  margin: 0 auto;
+  padding: 5rem 1em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-image: url(../img/f_leal_1.webp);
+  background-attachment: fixed;
+}
+.contenedor__contacto {
+  margin: 0 auto;
+  padding: 5rem 1em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-image: url(../img/f_leal_3.webp);
+  background-attachment: fixed;
+}
+.contenedor__principal {
+  margin: 0 auto;
+  padding: 5rem 1em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+.contenedor__secundario {
+  margin: 0 auto;
+  padding: 5rem 1em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  margin-bottom: 40px;
+  margin-top: 40px !important;
+}
+.contenedor__destacado {
+  margin: 0 auto;
+  padding: 5rem 1em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-color: rgba(0, 0, 0, 0.7725490196);
+  border-radius: 20px;
+  padding: 20px 10px;
+  text-align: center;
+}
+.contenedor__destacado:hover {
+  background-color: brown;
+  color: indianred;
+}
+.contenedor__destacado a {
+  color: rgb(221, 221, 221);
+  text-decoration: none;
+}
+.contenedor__destacado a:hover {
+  color: yellow;
+  font-weight: bold;
+  text-decoration: underline;
+}
+.contenedor__destacado h1:hover {
+  color: white;
+  font-weight: bold;
+}
+.contenedor__destacado h2:hover {
+  color: white;
+  font-weight: bold;
+}
+.contenedor__destacado h3:hover {
+  color: yellow;
+}
+.contenedor__destacado h4:hover {
+  color: yellow;
+}
+.contenedor__destacado h5:hover {
+  color: yellow;
+}
+.contenedor__etiquetas {
+  /* Tus clases existentes, ajustando si es necesario */
+  background-color: rgba(39, 220, 255, 0.17);
+  border-radius: 360px;
+  padding: 20px 10px;
+  max-height: 70px;
+  text-align: center;
+  /*Para transición suave con hover:*/
+  overflow: hidden;
+  transition: max-height 0.5s ease-in-out;
+  /* Las reglas de position absoluta, right y transform, las mantienes si quieres ese efecto */
+  /* Si quieres que esta posición sea relativa en pantallas pequeñas, ajusta en media query */
+}
+.contenedor__etiquetas:hover {
+  background-color: rgba(28, 162, 162, 0.98);
+  max-height: 700px;
+}
+@media (min-width: 992px) {
+  .contenedor__etiquetas {
+    align-self: flex-start;
+    position: sticky;
+    top: 9rem;
+  }
+}
+.contenedor__blog {
+  margin-top: 10rem !important;
+}
+
+#contenedor__tecnologias {
+  margin: 0px;
+  border: 10px solid #000000;
+}
+
+/*///////////////////////////
+/// FUENTES
+///////////////////////////*/
+@font-face {
+  font-family: "Alegreya-Regular";
+  src: url("../fonts/alegreya/Alegreya-Regular.otf");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Alegreya-Regular";
+  src: url("../fonts/alegreya/Alegreya-Bold.otf");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Alegreya-Regular";
+  src: url("../fonts/alegreya/Alegreya-Italic.otf");
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Viga-Regular";
+  src: url("../fonts/Viga-Regular.otf");
+}
+@font-face {
+  font-family: "CaviarDreams_Bold";
+  src: url("../fonts/CaviarDreams_Bold.ttf");
+}
+/*///////////////////////////
+/// TIPOGRAFÍA - ESTILOS PRINCIPALES
+///////////////////////////*/
+h1 {
+  font-size: 2.5rem;
+  font-family: "Viga-Regular", cursive;
+}
+
+h2 {
+  font-size: 2rem;
+  font-family: "Viga-Regular", cursive;
+}
+
+h3 {
+  font-size: 1.8;
+  font-family: "Viga-Regular", cursive;
+}
+
+h4 {
+  font-size: 1.5rem;
+  font-family: "Viga-Regular", cursive;
+}
+
+h5 {
+  font-size: 1.25rem;
+  font-family: "Viga-Regular", cursive;
+}
+
+p {
+  font-family: "CaviarDreams_Bold";
+}
+
+/* EFECTO TACHADO */
+abbr[title] {
+  text-decoration: line-through !important;
+}
+abbr[title]:hover {
+  text-decoration: none !important;
+}
+
+.abbr__acotacion:hover {
+  color: yellow;
+}
+
+/* TÍTULOS */
+.titulo {
+  width: 100%;
+}
+.titulo__sitio {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.titulo__pagina {
+  margin-bottom: 40px;
+}
+.titulo__efecto {
+  margin: 0;
+  padding-top: 5px;
+  border-top: 10px solid rgba(0, 0, 0, 0.1215686275);
+  border-bottom: 10px solid rgba(0, 0, 0, 0.1215686275);
+  border-left: solid 10px rgba(0, 0, 0, 0);
+  border-right: solid 10px rgba(0, 0, 0, 0);
+}
+.titulo__efecto:hover {
+  background-color: rgba(165, 42, 42, 0.1882352941);
+}
+.titulo__experiencia {
+  text-transform: uppercase;
+  font-weight: bolder;
+  font-size: x-large;
+}
+.titulo__experiencia:hover {
+  color: brown;
+}
+
+/* EFECTO RESALTADO */
+.parrafo {
+  width: 100%;
+}
+.parrafo__izquierda:hover {
+  text-align: left;
+  padding: 0 20px;
+}
+.parrafo__derecha:hover {
+  text-align: right;
+  padding: 0 20px;
+}
+.parrafo__resaltado {
+  display: inline-block;
+}
+.parrafo__resaltado:hover {
+  color: rgb(255, 205, 40);
+}
+.parrafo__resaltado details {
+  padding: 5px 10%;
+}
+
+/* HEADER - NAVEGACIÓN */
+.logo {
+  margin: auto !important;
+  text-align: center;
+}
+
+.navegacion {
+  border: 1px solid;
+  margin: 0 1px;
+  text-transform: uppercase;
+  border-image: linear-gradient(183deg, rgba(0, 0, 0, 0.01), rgba(0, 0, 0, 0.0509803922)) 1;
+  /*& a:active {
+      @each $pagina in $paginas {
+          @include nav--destacado;
+      }
+  }*/
+}
+.navegacion a:hover {
+  background-color: #830c0c;
+  color: white;
+  border-image: linear-gradient(45deg, rgb(143, 55, 0), #ffc107) 1;
+  border: 1px solid;
+  border-radius: 3px;
+}
+.navegacion a:active {
+  background-color: aquamarine;
+}
+
+.barrasuperior {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 100;
+}
+
+footer {
+  font-size: medium;
+  padding: 20px;
+  text-transform: uppercase;
+  font-weight: bolder;
+}
+footer .promocion {
+  text-transform: none;
+}
+footer .codigo {
+  text-transform: uppercase;
+  font-family: Arial, "CaviarDreams_Bold";
+  font-size: x-large;
+  color: yellow;
+}
+footer .site-info {
+  text-align: center;
+  height: 85px;
+  background-image: url(../img/logo-contesys-web.png);
+  background-repeat: no-repeat;
+  background-size: contain;
+  transition: all 0.5s;
+  display: flex;
+  margin: 10px 0px;
+  background-position-x: right;
+  background-position-y: top;
+  background-size: 75px;
+  align-items: end;
+  flex-wrap: wrap;
+  align-content: space-around;
+  padding-right: 150px;
+  font-size: xx-small;
+}
+footer .site-info:hover {
+  background-position-y: center;
+  background-size: 120px;
+}
+footer .site-info a {
+  color: white;
+  text-decoration: none;
+}
+footer .site-info a:hover {
+  color: #20d9e5;
+}
+footer .site-info a .empresa {
+  text-shadow: 0cap;
+}
+footer .site-info a .empresa__1:hover {
+  color: #e0ff00;
+  text-decoration: overline;
+}
+footer .site-info a .empresa__2 {
+  text-transform: none;
+}
+footer .site-info a .empresa__2:hover {
+  color: rgb(136, 255, 0);
+}
+
+/*///////////////////////////
+/// BOTONES
+///////////////////////////*/
+/* FORMULARIO DE CONTACTO*/
+.contact_form {
+  width: 460px;
+  margin: 20px auto;
+  border-radius: 10px;
+  padding: 10px 30px;
+  background-color: #fbfbfb;
+  box-sizing: border-box;
+}
+.contact_form .formulario {
+  outline: 0;
+  padding-top: 10px;
+}
+.contact_form input, .contact_form textarea {
+  background-color: #fbfbfb;
+  width: 100%;
+  border-radius: 5px;
+  border: brown 1px solid;
+  box-sizing: border-box;
+  margin-bottom: 20px;
+  padding: 10px;
+}
+.contact_form input:focus, .contact_form textarea:focus {
+  border: 1px solid #97d848;
+}
+.contact_form textarea {
+  min-height: 100px;
+  max-height: 200px;
+  max-width: 100%;
+}
+.contact_form label {
+  display: block;
+  float: center;
+  color: brown;
+}
+.contact_form .aviso {
+  font-size: 13px;
+  color: #0e0e0e;
+}
+.contact_form button {
+  height: 45px;
+  padding: 10px;
+  margin: 10px auto;
+  text-transform: uppercase;
+  font-weight: bold;
+  background-color: brown;
+  border-color: brown 1px solid;
+  border-radius: 10px;
+  width: 100%;
+  cursor: pointer;
+}
+.contact_form button:hover {
+  background-color: rgb(88, 37, 37);
+}
+.contact_form button p {
+  color: #fff;
+}
+.contact_form span {
+  color: brown;
+}
+
+/*///////////////////////////
+/// CONTENIDO DE LAS ENTRADAS (single.php)
+/// Tipografía de lectura, índice, callouts, figuras, datos y comentarios.
+///////////////////////////*/
+/* ========== CONTENEDOR DEL BLOG ========== */
+.contenedor__blog {
+  max-width: 1300px;
+}
+
+/* ========== META DE LA ENTRADA ========== */
+.entry-meta {
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+.entry-meta .posted-on a,
+.entry-meta .byline a {
+  color: inherit;
+  text-decoration: none;
+}
+.entry-meta .posted-on a:hover,
+.entry-meta .byline a:hover {
+  text-decoration: underline;
+}
+
+/* ========== IMAGEN DESTACADA (HERO) ========== */
+.post-thumbnail {
+  margin-bottom: 1.5rem;
+}
+.post-thumbnail img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ========== EXTRACTO LEAD ========== */
+.lead {
+  font-size: 1.15rem;
+  color: #495057;
+}
+
+/* ========== ÍNDICE (TOC) ========== */
+.entradas__toc {
+  max-width: 46rem;
+  margin: 0 auto 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-left: 4px solid #d2b48c;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.03);
+}
+.entradas__toc[hidden] {
+  display: none;
+}
+.entradas__toc .entradas__toc-titulo {
+  display: block;
+  font-family: "Viga-Regular", cursive;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.55rem;
+}
+.entradas__toc ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.entradas__toc li {
+  margin: 0.3rem 0;
+}
+.entradas__toc a {
+  text-decoration: none;
+  color: #212529;
+}
+.entradas__toc a:hover, .entradas__toc a.is-active {
+  color: #a52a2a;
+}
+.entradas__toc .entradas__toc-item--h3 {
+  margin-left: 1.1rem;
+  font-size: 0.95em;
+}
+
+/* ========== CONTENIDO (.entradas) ========== */
+.entradas {
+  max-width: 46rem;
+  margin-inline: auto;
+  margin-top: 20px;
+  font-family: "Alegreya-Regular", Georgia, serif;
+  font-size: clamp(1.05rem, 0.95rem + 0.3vw, 1.2rem);
+  line-height: 1.75;
+  color: #212529;
+}
+.entradas h2,
+.entradas h3,
+.entradas h4,
+.entradas h5,
+.entradas h6 {
+  font-family: "Viga-Regular", cursive;
+  color: #111;
+  scroll-margin-top: 9rem;
+}
+.entradas h2 {
+  font-size: 1.9rem;
+  margin-top: 2.4rem;
+  margin-bottom: 0.9rem;
+}
+.entradas h3 {
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 0.7rem;
+}
+.entradas h4 {
+  font-size: 1.25rem;
+  margin-top: 1.6rem;
+}
+.entradas p {
+  font-family: "Alegreya-Regular", Georgia, serif;
+  margin-bottom: 1.1rem;
+}
+.entradas ul,
+.entradas ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.1rem;
+}
+.entradas li {
+  margin-bottom: 0.4rem;
+}
+.entradas blockquote,
+.entradas .wp-block-quote {
+  margin: 1.6rem 0;
+  padding: 0.4rem 0 0.4rem 1.2rem;
+  border-left: 5px solid #d2b48c;
+  font-style: italic;
+  color: #495057;
+}
+.entradas blockquote p:last-child,
+.entradas .wp-block-quote p:last-child {
+  margin-bottom: 0;
+}
+.entradas pre {
+  position: relative;
+  background: #2b2b2b;
+  color: #f8f8f2;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.92rem;
+  margin: 1.4rem 0;
+}
+.entradas code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+.entradas p code,
+.entradas li code,
+.entradas td code {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.entradas table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+}
+.entradas table th,
+.entradas table td {
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+.entradas table th {
+  background: rgba(0, 0, 0, 0.05);
+  font-family: "Viga-Regular", cursive;
+  font-size: 0.9em;
+}
+.entradas table thead tr th {
+  border-bottom-width: 2px;
+}
+.entradas table tbody tr:nth-child(odd) {
+  background: rgba(0, 0, 0, 0.03);
+}
+.entradas img {
+  max-width: 100%;
+  height: auto;
+}
+.entradas figure {
+  max-width: 100%;
+  margin: 1.6rem auto;
+}
+.entradas figure img {
+  display: block;
+  margin-inline: auto;
+}
+.entradas .wp-caption,
+.entradas .wp-caption-text,
+.entradas figcaption {
+  font-size: 0.88rem;
+  color: #6c757d;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+.entradas > iframe,
+.entradas > p > iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  height: auto;
+  border: 0;
+  border-radius: 8px;
+  margin: 1.4rem 0;
+}
+
+/* ========== BOTÓN COPIAR (entradas.js) ========== */
+.entradas__copiar {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.25rem 0.6rem;
+  font-family: "Viga-Regular", cursive;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  background: rgba(255, 255, 255, 0.15);
+  color: #f8f8f2;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 5px;
+  cursor: pointer;
+}
+.entradas__copiar:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ========== TOKENS highlight.js ========== */
+.hljs-comment,
+.hljs-quote {
+  color: #8f9aa8;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-type,
+.hljs-doctag {
+  color: #ff8c6b;
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-attribute {
+  color: #a8d47a;
+}
+
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link {
+  color: #e6c07b;
+}
+
+.hljs-title,
+.hljs-name,
+.hljs-section,
+.hljs-title.function_ {
+  color: #7ec3e8;
+}
+
+.hljs-variable,
+.hljs-template-variable,
+.hljs-params {
+  color: #e8d5a3;
+}
+
+.hljs-built_in,
+.hljs-class .hljs-title {
+  color: #7ec3e8;
+}
+
+.hljs-meta {
+  color: #c792ea;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: bold;
+}
+
+/* ========== SHORTCODE [nota] ========== */
+.nota {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1.6rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  border-left: 4px solid;
+}
+.nota .nota__icono {
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+}
+.nota .nota__cuerpo {
+  flex: 1;
+}
+.nota .nota__cuerpo p:last-child {
+  margin-bottom: 0;
+}
+
+.nota--info {
+  border-left-color: #0d6efd;
+  background: rgba(13, 110, 253, 0.07);
+}
+.nota--info .nota__icono {
+  color: #0d6efd;
+}
+
+.nota--aviso {
+  border-left-color: #a52a2a;
+  background: rgba(165, 42, 42, 0.07);
+}
+.nota--aviso .nota__icono {
+  color: #a52a2a;
+}
+
+.nota--tip {
+  border-left-color: #198754;
+  background: rgba(25, 135, 84, 0.07);
+}
+.nota--tip .nota__icono {
+  color: #198754;
+}
+
+/* ========== SHORTCODE [pasos] ========== */
+ol.pasos {
+  counter-reset: paso;
+  list-style: none;
+  padding-left: 0;
+}
+ol.pasos > li {
+  counter-increment: paso;
+  position: relative;
+  padding-left: 3rem;
+  margin-bottom: 1.2rem;
+}
+ol.pasos > li::before {
+  content: counter(paso);
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #a52a2a;
+  color: #fff;
+  font-family: "Viga-Regular", cursive;
+  font-size: 0.9rem;
+}
+
+/* ========== SHORTCODE [figura] ========== */
+figure.figura-datos {
+  max-width: 100%;
+  margin: 1.8rem auto;
+}
+figure.figura-datos img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+figure.figura-datos figcaption {
+  font-size: 0.9rem;
+  color: #6c757d;
+  text-align: center;
+  margin-top: 0.6rem;
+  line-height: 1.5;
+}
+figure.figura-datos .figura__fuente {
+  display: block;
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+/* ========== SHORTCODE [datos] ========== */
+.datos {
+  max-width: 100%;
+  margin: 1.6rem 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.03);
+}
+.datos iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ========== COMENTARIOS ========== */
+.comments-area {
+  padding: 2.5rem;
+  background-color: rgba(0, 0, 0, 0.6117647059);
+  border-radius: 20px;
+  /*max-width: $medida;*/
+  /*margin: 2.5rem auto 0;*/
+}
+.comments-area .comments-title {
+  font-family: "Viga-Regular", cursive;
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.comment-list {
+  list-style: none;
+  padding-left: 0;
+}
+.comment-list li {
+  margin-bottom: 1.5rem;
+}
+.comment-list .comment-author .avatar {
+  border-radius: 50%;
+  margin-right: 0.6rem;
+  vertical-align: middle;
+}
+.comment-list .comment-metadata {
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+.comment-list .comment-metadata a {
+  color: inherit;
+}
+.comment-list .comment-content {
+  margin-top: 0.5rem;
+}
+.comment-list .comment-content p:last-child {
+  margin-bottom: 0;
+}
+
+.reply {
+  font-size: 0.9rem;
+}
+
+.comment-respond {
+  /* margin-top: 1.5rem;*/
+  max-width: 46rem;
+  margin: 2.5rem auto 0;
+}
+.comment-respond .comment-reply-title {
+  font-family: "Viga-Regular", cursive;
+  font-size: 1.2rem;
+}
+.comment-respond .comment-form label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.comment-respond .comment-form input[type=text],
+.comment-respond .comment-form input[type=email],
+.comment-respond .comment-form input[type=url],
+.comment-respond .comment-form textarea {
+  width: 100%;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+}
+.comment-respond .comment-form textarea {
+  min-height: 120px;
+}
+.comment-respond .comment-form .form-submit input[type=submit] {
+  background: #a52a2a;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.55rem 1.4rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.comment-respond .comment-form .form-submit input[type=submit]:hover {
+  background: #8b1f1f;
+}
+
+/* ========== NAVEGACIÓN ENTRE ENTRADAS ========== */
+.card-footer .nav-subtitle {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6c757d;
+}
+.card-footer .nav-title {
+  font-family: "Viga-Regular", cursive;
+  font-size: 0.98rem;
+  color: #212529;
+}
+.card-footer .nav-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.card-footer .nav-title a:hover {
+  color: #a52a2a;
+}
+.card-footer .nav-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.card-footer .nav-links .nav-next {
+  text-align: right;
+  margin-left: auto;
+}
+
+/* ========== TITULAR ENTRADAS ========== */
+.card-title {
+  margin: 10px 10%;
+}
+
+/*///////////////////////////
+/// PÁGINA PRINCIPAL
+///////////////////////////*/
+.portada-wrapper {
+  display: flex;
+  flex-direction: row; /* en pantallas grandes, en fila */
+  justify-content: space-between; /* separa los aside a los extremos */
+  width: 100%;
+  flex-wrap: nowrap; /* evita que se envuelvan en pantallas grandes */
+  position: relative; /* por si necesitas posicionamiento relativo */
+}
+
+/* En pantallas pequeñas, apila en columna */
+@media (max-width: 768px) {
+  .portada-wrapper {
+    flex-direction: column;
+  }
+}
+.portada-wrapper > aside {
+  flex: 1;
+  min-width: 250px; /* ajusta según prefieras */
+  box-sizing: border-box;
+}
+
+.portada-derecha {
+  order: 2; /* lo pone en la derecha en pantallas grandes */
+  flex: 1;
+  margin: 10px;
+}
+
+.portada-izquierda {
+  order: 1; /* lo pone en la izquierda en pantallas grandes */
+  flex: 1;
+  margin: 10px;
+}
+
+/*///////////////////////////
+/// PÁGINA EXPERIENCIA ACADÉMICA
+///////////////////////////*/
+/* CURSOS Y CAPACITACIONES */
+.cursos {
+  background-color: brown;
+  border-radius: 5px;
+  border: 1px solid black;
+  padding: 15px;
+  margin-top: 20px;
+  font-size: large;
+}
+.cursos p {
+  font-family: "Viga-Regular", cursive;
+}
+.cursos__institucion, .cursos__fecha, .cursos__detalle {
+  font-weight: bold;
+  text-transform: uppercase;
+  color: burlywood;
+}
+
+.sticky-top {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  align-self: start;
+}
+
+/*///////////////////////////
+/// PÁGINA TECNOLOGÍAS Y PROYECTOS
+///////////////////////////*/
+.tecnologias {
+  width: 100%;
+}
+.tecnologias__animaciones {
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-weight: bolder;
+  font-size: larger;
+  color: rgba(0, 0, 0, 0);
+  text-shadow: 0px 0px 14px rgba(0, 0, 0, 0.6196078431);
+}
+.tecnologias__1 {
+  height: 50px;
+  background-image: url("../img/tecnologias/html5.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  transition: all 2s;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  margin: 20px 0;
+}
+.tecnologias__1:hover {
+  background-position: right;
+  color: aliceblue;
+  padding-left: 20%;
+}
+.tecnologias__2 {
+  height: 50px;
+  background-image: url("../img/tecnologias/css-logo.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  transition: all 2s;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  margin: 20px 0;
+}
+.tecnologias__2:hover {
+  background-position: right;
+  color: aliceblue;
+  padding-left: 20%;
+}
+.tecnologias__3 {
+  height: 50px;
+  background-image: url("../img/tecnologias/sass.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  transition: all 2s;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  margin: 20px 0;
+}
+.tecnologias__3:hover {
+  background-position: right;
+  color: aliceblue;
+  padding-left: 20%;
+}
+.tecnologias__4 {
+  height: 50px;
+  background-image: url("../img/tecnologias/python.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  transition: all 2s;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  margin: 20px 0;
+}
+.tecnologias__4:hover {
+  background-position: right;
+  color: aliceblue;
+  padding-left: 20%;
+}
+.tecnologias__5 {
+  height: 50px;
+  background-image: url("../img/tecnologias/MySQL.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  transition: all 2s;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  margin: 20px 0;
+}
+.tecnologias__5:hover {
+  background-position: right;
+  color: aliceblue;
+  padding-left: 20%;
+}
+.tecnologias__6 {
+  height: 50px;
+  background-image: url("../img/tecnologias/linux.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  transition: all 2s;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  margin: 20px 0;
+}
+.tecnologias__6:hover {
+  background-position: right;
+  color: aliceblue;
+  padding-left: 20%;
+}
+.tecnologias__7 {
+  height: 50px;
+  background-image: url("../img/tecnologias/Bootstrap.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  transition: all 2s;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  margin: 20px 0;
+}
+.tecnologias__7:hover {
+  background-position: right;
+  color: aliceblue;
+  padding-left: 20%;
+}
+.tecnologias__8 {
+  height: 50px;
+  background-image: url("../img/tecnologias/WordPress.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  transition: all 2s;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  margin: 20px 0;
+}
+.tecnologias__8:hover {
+  background-position: right;
+  color: aliceblue;
+  padding-left: 20%;
+}
+.tecnologias__9 {
+  height: 50px;
+  background-image: url("../img/tecnologias/google-workspace.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  transition: all 2s;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  margin: 20px 0;
+}
+.tecnologias__9:hover {
+  background-position: right;
+  color: aliceblue;
+  padding-left: 20%;
+}
+
+/* GRILLA PROYECTOS */
+.proyecto {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.proyecto__grilla {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  column-gap: 10px;
+  row-gap: 10px;
+  grid-template-areas: "proyecto__1" "proyecto__2" "proyecto__3" "proyecto__4" "proyecto__5";
+  justify-content: center;
+}
+.proyecto__titulo {
+  font-size: x-large;
+  text-shadow: -2px 0px 0px black;
+  font-weight: normal;
+  color: white;
+  width: 100%;
+}
+.proyecto__descripcion {
+  font-size: medium;
+  width: 100%;
+  color: white;
+  font-size: medium;
+  padding: 0 10px;
+  background-color: #0F2027;
+}
+.proyecto__descripcion:hover {
+  background-color: #03212e;
+}
+.proyecto__1 {
+  grid-area: proyecto__1;
+  background: #DD5E89;
+  background: -webkit-linear-gradient(to right, #F7BB97, #DD5E89);
+  background: linear-gradient(to right, #F7BB97, #DD5E89);
+  border: 15px double #000000;
+  color: brown;
+}
+.proyecto__1:hover {
+  background: #0F2027;
+  background: -webkit-linear-gradient(to right, #2C5364, #203A43, #0F2027);
+  background: linear-gradient(to right, #2C5364, #203A43, #0F2027);
+}
+.proyecto__2 {
+  grid-area: proyecto__2;
+  background: #0F2027;
+  background: -webkit-linear-gradient(to right, #2C5364, #203A43, #0F2027);
+  background: linear-gradient(to right, #2C5364, #203A43, #0F2027);
+  border: 10px double #000000;
+}
+.proyecto__2:hover {
+  background: #373B44;
+  background: -webkit-linear-gradient(to right, #4286f4, #373B44);
+  background: linear-gradient(to right, #4286f4, #373B44);
+}
+.proyecto__3 {
+  grid-area: proyecto__3;
+  background: #373B44;
+  background: -webkit-linear-gradient(to right, #4286f4, #373B44);
+  background: linear-gradient(to right, #4286f4, #373B44);
+  border: 15px double #000000;
+}
+.proyecto__3:hover {
+  background: #c31432;
+  background: -webkit-linear-gradient(to right, #240b36, #c31432);
+  background: linear-gradient(to right, #240b36, #c31432);
+}
+.proyecto__4 {
+  grid-area: proyecto__4;
+  background: #c31432;
+  background: -webkit-linear-gradient(to right, #240b36, #c31432);
+  background: linear-gradient(to right, #240b36, #c31432);
+  border: 10px double #000000;
+}
+.proyecto__4:hover {
+  background: #2C3E50;
+  background: -webkit-linear-gradient(to right, #4CA1AF, #2C3E50);
+  background: linear-gradient(to right, #4CA1AF, #2C3E50);
+}
+.proyecto__5 {
+  grid-area: proyecto__5;
+  background: #2C3E50;
+  background: -webkit-linear-gradient(to right, #4CA1AF, #2C3E50);
+  background: linear-gradient(to right, #4CA1AF, #2C3E50);
+  border: 8px double #000000;
+}
+.proyecto__5:hover {
+  background: #DD5E89;
+  background: -webkit-linear-gradient(to right, #F7BB97, #DD5E89);
+  background: linear-gradient(to right, #F7BB97, #DD5E89);
+}
+
+/*///////////////////////////
+/// PÁGINA SERVICIOS OFRECIDOS
+///////////////////////////*/
+.servicios {
+  background-color: brown;
+  border-radius: 5px;
+  border: 1px solid black;
+  padding: 15px;
+  margin-top: 20px;
+  font-size: large;
+}
+.servicios p {
+  font-family: "Viga-Regular", cursive;
+}
+.servicios__institucion, .servicios__fecha, .servicios__detalle {
+  font-weight: bold;
+  text-transform: uppercase;
+  color: burlywood;
+}
+
+.cajon {
+  padding: 20px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-color: rgba(0, 0, 0, 0.7725490196);
+  border-radius: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.cajon__grilla {
+  display: grid;
+  grid-template-columns: 4fr 1fr 3fr 1fr 3fr;
+  grid-template-rows: auto auto;
+  gap: 10px;
+  grid-template-areas: "cajon__1 . cajon__2 . cajon__3" "cajon__1 . cajon__4 . cajon__5";
+}
+.cajon__1 {
+  grid-area: cajon__1;
+  grid-column: 1;
+  grid-row: 1/span 2;
+}
+.cajon__2 {
+  grid-area: cajon__2;
+  grid-column: 3;
+  grid-row: 1;
+}
+.cajon__3 {
+  grid-area: cajon__3;
+  grid-column: 3;
+  grid-row: 2;
+}
+.cajon__4 {
+  grid-area: cajon__4;
+  grid-column: 5;
+  grid-row: 1;
+}
+.cajon__5 {
+  grid-area: cajon__5;
+  grid-column: 5;
+  grid-row: 2;
+}
+.cajon__inferior {
+  margin-top: 30px;
+}
+
+@media (max-width: 991px) {
+  .cajon__grilla {
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cajon__1, .cajon__2, .cajon__3, .cajon__4, .cajon__5 {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+/*///////////////////////////
+/// PÁGINA DEL BLOG (listado / entradas)
+/// Los estilos del contenido de la entrada viven en components/_content.scss
+///////////////////////////*/
+/*///////////////////////////
+/// PÁGINA CV: columna destacado sticky + secciones a la derecha
+///////////////////////////*/
+.contenedor__cv > .col-md-4 {
+  align-self: flex-start;
+}
+
+@media (min-width: 768px) {
+  .contenedor__cv > .sticky-top {
+    top: 9rem;
+    z-index: auto;
+  }
+}
+@media (max-width: 767.98px) {
+  .contenedor__cv > .sticky-top {
+    position: static;
+  }
+}
+.contenedor__cv .col-md-8 > * + * {
+  margin-top: 1.5rem;
+}
+
+/* ===== Certificaciones Internacionales: badges en fila horizontal ===== */
+#certificaciones .card {
+  height: 100%;
+  margin-bottom: 0;
+}
+
+#certificaciones .row > [class*=col-] {
+  margin-bottom: 1rem;
+  min-width: 0;
+}
+
+#certificaciones .card-body img {
+  display: block;
+  margin: 0 auto 0.75rem;
+  max-height: 130px;
+  width: auto;
+  max-width: 100%;
+}
+
+.cv-embed {
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+.cv-embed iframe {
+  margin: 0 auto;
+}
+
+/*///////////////////////////
+/// LECTOR (single post): contenido en slides horizontales tipo diario.
+/// Índice de libro pegajoso + visor con scroll-snap + progreso/contador.
+/////////////////////////*/
+/* ===== Grid general: 10 columnas (índice 2 + contenido 8) ===== */
+.lector.entradas {
+  max-width: none;
+  margin-top: 0;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2rem;
+  padding: 0;
+  font-size: inherit;
+}
+
+#lector-fuente {
+  grid-column: 1/-1;
+}
+
+.lector--vacio {
+  display: none;
+}
+
+/* ===== Índice izquierdo (sticky) ===== */
+.lector__indice {
+  grid-column: span 2;
+  position: sticky;
+  top: 9rem;
+  align-self: start;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.lector__indice-titulo {
+  display: block;
+  font-family: "Viga-Regular", cursive;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.68rem;
+  color: #8a7f70;
+  margin-bottom: 0.8rem;
+}
+
+.lector__indice ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lector__indice li {
+  margin: 0 0 0.5rem;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.lector__indice a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  color: #4a443b;
+  text-decoration: none;
+  transition: color 300ms ease-in-out;
+}
+
+.lector__indice a .txt {
+  flex: 0 1 auto;
+  transition: font-weight 300ms ease-in-out;
+}
+
+.lector__indice a .puntos {
+  flex: 1 1 auto;
+  min-width: 1.2rem;
+  border-bottom: 1px dotted rgba(0, 0, 0, 0.35);
+  transform: translateY(-0.3em);
+}
+
+.lector__indice a .num {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  color: #8a7f70;
+  font-size: 0.78rem;
+  transition: color 300ms ease-in-out;
+}
+
+.lector__indice a:hover {
+  color: #830c0c;
+}
+
+.lector__indice a.is-active {
+  color: #830c0c;
+  font-family: "Alegreya-Regular", Georgia, serif;
+  font-weight: bold;
+}
+
+.lector__indice a.is-active .num {
+  color: #830c0c;
+}
+
+.lector__indice li.h3 a .txt {
+  padding-left: 0.9rem;
+  font-size: 0.93em;
+}
+
+.lector__indice li.h3 a .puntos {
+  min-width: 0.6rem;
+}
+
+/* ===== Toggle del índice en móvil ===== */
+.lector__toggle {
+  display: none;
+  grid-column: 1;
+  justify-self: start;
+  background: #fdf6e3;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  padding: 0.45rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: #4a443b;
+  cursor: pointer;
+  transition: background 300ms ease-in-out;
+}
+.lector__toggle:hover {
+  background: #f7efdc;
+}
+
+/* ===== Panel derecho ===== */
+.lector__panel {
+  grid-column: span 8;
+  position: relative;
+  min-width: 0;
+}
+
+/* Indicador de progreso (línea fina superior) */
+.lector__progreso {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.08);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.lector__progreso-relleno {
+  height: 100%;
+  width: 0;
+  background: #830c0c;
+  transition: width 300ms ease-in-out;
+}
+
+/* ===== Visor con scroll-snap horizontal ===== */
+.lector__visor {
+  display: flex;
+  height: 80vh;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  background: #fdf6e3;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.25) transparent;
+}
+.lector__visor::-webkit-scrollbar {
+  height: 8px;
+}
+.lector__visor::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+.lector__visor::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ===== Slide (página) ===== */
+.lector__slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding: 3rem 2.5rem;
+  overflow-y: auto;
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+  font-size: 1.04rem;
+  line-height: 1.68;
+  color: #33302a;
+  text-align: justify;
+  hyphens: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
+}
+.lector__slide::-webkit-scrollbar {
+  width: 6px;
+}
+.lector__slide::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+.lector__slide h2 {
+  font-family: "Viga-Regular", cursive;
+  font-weight: 500;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  margin: 0 0 0.6em;
+  text-align: left;
+  break-after: avoid-column;
+  color: #26231e;
+}
+.lector__slide h3 {
+  font-family: "Viga-Regular", cursive;
+  font-weight: 500;
+  font-size: 1.14rem;
+  margin: 1.1em 0 0.45em;
+  text-align: left;
+  break-after: avoid-column;
+  color: #4a443b;
+}
+.lector__slide p {
+  margin: 0 0 0.85em;
+}
+.lector__slide ul,
+.lector__slide ol {
+  margin: 0 0 0.9em;
+  padding-left: 1.2em;
+}
+.lector__slide li {
+  margin-bottom: 0.3em;
+}
+.lector__slide strong {
+  font-family: "Alegreya-Regular", Georgia, serif;
+  font-weight: bold;
+}
+.lector__slide em {
+  font-family: "Alegreya-Regular", Georgia, serif;
+  font-style: italic;
+}
+.lector__slide :is(.nota, .pasos, pre, figure, table, blockquote, .wp-block-quote) {
+  break-inside: avoid;
+}
+
+/* El multicol vive en un wrapper de altura auto: si el contenido no cabe
+   en 2 columnas de 80vh, crece y la slide hace scroll vertical en vez de
+   generar una "columna fantasma" fuera del borde (bug de Chrome). */
+.lector__contenido {
+  column-count: 2;
+  column-gap: 2rem;
+  column-fill: balance;
+}
+.lector__contenido > p:first-of-type::first-letter {
+  font-family: "Alegreya-Regular", Georgia, serif;
+  font-weight: bold;
+  font-size: 2.9em;
+  line-height: 0.85;
+  float: left;
+  padding: 0.06em 0.08em 0 0;
+  color: #830c0c;
+}
+
+/* ===== Navegación (borde inferior) ===== */
+.lector__nav {
+  position: absolute;
+  bottom: 1.1rem;
+  right: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  z-index: 5;
+}
+.lector__nav button {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  background: rgba(253, 246, 227, 0.92);
+  color: #4a443b;
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 300ms ease-in-out, color 300ms ease-in-out, opacity 300ms ease-in-out;
+}
+.lector__nav button:hover:not(:disabled) {
+  background: #830c0c;
+  border-color: #830c0c;
+  color: #fdf6e3;
+}
+.lector__nav button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.lector__contador {
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  color: #7a7264;
+  font-variant-numeric: tabular-nums;
+  min-width: 3.4em;
+  text-align: center;
+}
+
+.lector__nav[hidden],
+.lector__toggle[hidden],
+.lector__indice[hidden] {
+  display: none;
+}
+
+/* Sin índice (contenido sin encabezados) */
+.lector--sin-indice .lector__indice {
+  display: none;
+}
+
+.lector--sin-indice .lector__panel {
+  grid-column: span 10;
+}
+
+/* ===== Móvil (<768px) ===== */
+@media (max-width: 767.98px) {
+  .lector.entradas {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 0;
+  }
+  .lector__toggle {
+    display: block;
+  }
+  .lector__indice {
+    grid-column: 1;
+    position: static;
+    display: none;
+    background: #fdf6e3;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 1rem 1.1rem;
+  }
+  .lector__indice.lector__indice--abierto {
+    display: block;
+  }
+  .lector__panel {
+    grid-column: 1;
+  }
+  .lector__slide {
+    padding: 2rem 1.4rem 3.5rem;
+    font-size: 1.02rem;
+    text-align: left;
+  }
+  .lector__contenido {
+    column-count: 1;
+  }
+  .lector__slide h2 {
+    font-size: 1.35rem;
+  }
+  .lector__nav {
+    bottom: 0.8rem;
+    right: 0.9rem;
+  }
+}
+/*///////////////////////////
+/// ESTILOS RESPONSIVOS
+///////////////////////////*/
+@media screen and (min-width: 990px) {
+  #page {
+    margin-top: 5rem;
+  }
+}
+@media screen and (min-width: 1050px) {
+  .proyecto__grilla {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 200px);
+    column-gap: 10px;
+    row-gap: 10px;
+    grid-template-areas: "proyecto__1 proyecto__2 proyecto__3 proyecto__4" "proyecto__1 proyecto__2 proyecto__3 proyecto__4" "proyecto__5 proyecto__5 proyecto__5 proyecto__4";
+    justify-content: center;
+  }
+  .proyecto__titulo {
+    font-size: x-large;
+    text-shadow: -2px 0px 0px black;
+    font-weight: normal;
+    color: white;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .proyecto__descripcion {
+    font-size: medium;
+    width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .contact_form {
+    width: 100%;
+  }
+  .contenedor__centrado {
+    padding: 0;
+  }
+  .contenedor__fondo {
+    padding: 2rem;
+  }
+}
+@media (min-width: 480px) {
+  footer .site-info {
+    text-align: right;
+    height: 50px;
+    background-image: url(../img/logo-contesys-web.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: left;
+    transition: all 1.8s;
+    display: flow;
+    margin: 20px 5px;
+    padding: 0px 100px;
+    font-size: medium;
+  }
+  footer .site-info:hover {
+    background-position: right;
+    background-size: contain;
+    color: aliceblue;
+    padding-right: 140px;
+  }
+  footer .site-info a {
+    color: white;
+    text-decoration: none;
+  }
+  footer .site-info a:hover {
+    color: #20d9e5;
+  }
+  footer .site-info a .empresa {
+    text-shadow: 0cap;
+  }
+  footer .site-info a .empresa__1:hover {
+    color: #e0ff00;
+    text-decoration: overline;
+  }
+  footer .site-info a .empresa__2 {
+    text-transform: none;
+  }
+  footer .site-info a .empresa__2:hover {
+    color: rgb(136, 255, 0);
+  }
+  .posteos {
+    padding: 0 10px !important;
+  }
+}
+
+/*# sourceMappingURL=style.css.map */

@@ -1,0 +1,65 @@
+/*///////////////////////////
+/// PÁGINA CV: columna destacado sticky + secciones a la derecha
+///////////////////////////*/
+
+// El sticky requiere que la columna NO se estire a la altura de la derecha
+// (el stretch por defecto del flex row daría recorrido cero al sticky) y
+// compensar el header fijo con top.
+.contenedor__cv > .col-md-4 {
+	align-self: flex-start;
+}
+
+@media (min-width: 768px) {
+	.contenedor__cv > .sticky-top {
+		top: 9rem; // header fijo + aire, igual que home
+		z-index: auto;
+	}
+}
+
+@media (max-width: 767.98px) {
+	// En móvil las columnas se apilan: sin sticky.
+	.contenedor__cv > .sticky-top {
+		position: static;
+	}
+}
+
+// Separación sutil entre las secciones de la columna derecha (sin la
+// clase .contenedor cada sección mide solo su contenido).
+.contenedor__cv .col-md-8 > * + * {
+	margin-top: 1.5rem;
+}
+
+/* ===== Certificaciones Internacionales: badges en fila horizontal ===== */
+
+// Tarjetas de igual altura dentro de la fila (el col se estira; la card
+// debe llenarlo) y sin margen propio: el aire lo dan las columnas, así
+// también separa las líneas cuando los badges envuelven.
+#certificaciones .card {
+	height: 100%;
+	margin-bottom: 0;
+}
+
+#certificaciones .row > [class*='col-'] {
+	margin-bottom: 1rem;
+	min-width: 0; // flex no puede frenar la columna por su min-content: así todas miden lo mismo
+}
+
+// El badge va centrado arriba, con altura acotada (la explicación
+// escrita debajo queda con la alineación normal de las tarjetas).
+#certificaciones .card-body img {
+	display: block;
+	margin: 0 auto 0.75rem;
+	max-height: 130px;
+	width: auto;
+	max-width: 100%;
+}
+
+// Embed (Credly, etc.): centrado sobre la explicación, sea inline o block.
+.cv-embed {
+	text-align: center;
+	margin-bottom: 0.75rem;
+
+	iframe {
+		margin: 0 auto;
+	}
+}

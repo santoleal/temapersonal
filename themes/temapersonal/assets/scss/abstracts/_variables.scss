@@ -1,0 +1,47 @@
+
+/* Variables Fuentes */
+$fuente--titulo: "Viga-Regular", cursive;
+$fuente--parrafo: "CaviarDreams_Bold";
+$fuente--cursos: "Viga-Regular", cursive;
+$fuente--lectura: "Alegreya-Regular", Georgia, serif;
+
+$fuenteh--tamanio: (2.5rem, 2rem, 1.8, 1.5rem, 1.25rem);
+
+/* Variables Fondos */
+
+
+/*Listado de Páginas*/
+$pg--totales: 6;
+
+$paginas: ("home", "laboral", "academica", "tecnologia", "blog", "contacto");
+
+/*Colores Menú */
+$nav--destacado--fondo: #830c0c;
+$nav--destacado--letra:white;
+
+
+// _details-summary.scss Para ajustes de flecha en la sección de Web-CV
+// Selector único: aplica a las 4 secciones aunque estén anidadas en col-md-8.
+
+$summary-padding: 1.2rem;
+
+$summary-selectors: (
+  '.contenedor__cv details summary'
+);
+
+@each $sel in $summary-selectors {
+  #{$sel} {
+    list-style-position: outside;
+    padding-inline-start: $summary-padding;
+
+    &::marker {
+      // estilos de la flecha si los quieres personalizar
+      content: '▸';
+      color: currentcolor;
+    }
+
+    > * {
+      display: inline;
+    }
+  }
+}   

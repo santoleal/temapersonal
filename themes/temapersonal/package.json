@@ -1,0 +1,19 @@
+{
+  "name": "temapersonal",
+  "version": "1.0.0",
+  "description": "Tema WordPress felipelealarancibia - compilación SCSS con Dart Sass.",
+  "author": "contesys.cl",
+  "license": "GPL-2.0-or-later",
+  "keywords": [
+    "WordPress",
+    "Theme",
+    "sass"
+  ],
+  "devDependencies": {
+    "sass": "^1.90.0"
+  },
+  "scripts": {
+    "start": "sass --watch assets/scss/main.scss:assets/css/style.css",
+    "build": "sass --style=compressed --no-source-map assets/scss/main.scss:assets/css/style.css"
+  }
+}

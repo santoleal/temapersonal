@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo — Lector (contenido en slides)</title>
+<style>
+/* ===== Fuentes del tema ===== */
+@font-face {
+	font-family: "Alegreya-Regular";
+	src: url("assets/fonts/alegreya/Alegreya-Regular.otf");
+}
+@font-face {
+	font-family: "Alegreya-Bold";
+	src: url("assets/fonts/alegreya/Alegreya-Bold.otf");
+}
+@font-face {
+	font-family: "Alegreya-Italic";
+	src: url("assets/fonts/alegreya/Alegreya-Italic.otf");
+}
+@font-face {
+	font-family: "Viga-Regular";
+	src: url("assets/fonts/Viga-Regular.otf");
+}
+
+/* ===== Base (papel) ===== */
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+	background: #efe9dc;
+	color: #33302a;
+	font-family: "Alegreya-Regular", Georgia, "Iowan Old Style", serif;
+}
+
+.demo-cabecera {
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 1.25rem 1.5rem .5rem;
+}
+.demo-cabecera h1 {
+	margin: 0 0 .25rem;
+	font-size: 1.15rem;
+	font-weight: normal;
+	letter-spacing: .04em;
+}
+.demo-cabecera p {
+	margin: 0;
+	font-size: .82rem;
+	color: #7a7264;
+	font-style: italic;
+}
+.demo-cabecera kbd {
+	font-family: inherit;
+	border: 1px solid rgba(0,0,0,.2);
+	border-radius: 3px;
+	padding: 0 .3em;
+	font-style: normal;
+	font-size: .9em;
+}
+
+/* ===== Grid general: 10 columnas (índice 2 + contenido 8) ===== */
+.lector {
+	display: grid;
+	grid-template-columns: repeat(10, 1fr);
+	gap: 2rem;
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 1rem 1.5rem 2.5rem;
+}
+
+/* ===== Índice izquierdo (sticky) ===== */
+.lector__indice {
+	grid-column: span 2;
+	position: sticky;
+	top: 2rem;
+	align-self: start;
+	font-size: .82rem;
+	line-height: 1.45;
+}
+.lector__indice-titulo {
+	display: block;
+	font-family: "Viga-Regular", cursive;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: .18em;
+	font-size: .68rem;
+	color: #8a7f70;
+	margin-bottom: .8rem;
+}
+.lector__indice ol {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.lector__indice li { margin: 0 0 .5rem; }
+
+.lector__indice a {
+	display: flex;
+	align-items: baseline;
+	gap: .4rem;
+	color: #4a443b;
+	text-decoration: none;
+	transition: color 300ms ease-in-out;
+}
+.lector__indice a .txt {
+	flex: 0 1 auto;
+	transition: font-weight 300ms ease-in-out;
+}
+.lector__indice a .puntos {
+	flex: 1 1 auto;
+	min-width: 1.2rem;
+	border-bottom: 1px dotted rgba(0,0,0,.35);
+	transform: translateY(-.3em);
+}
+.lector__indice a .num {
+	flex: 0 0 auto;
+	font-variant-numeric: tabular-nums;
+	color: #8a7f70;
+	font-size: .78rem;
+	transition: color 300ms ease-in-out;
+}
+.lector__indice a:hover { color: #830c0c; }
+.lector__indice a.is-active {
+	color: #830c0c;
+	font-family: "Alegreya-Bold", "Alegreya-Regular", Georgia, serif;
+}
+.lector__indice a.is-active .num { color: #830c0c; }
+
+.lector__indice li.h3 a .txt {
+	padding-left: .9rem;
+	font-size: .93em;
+}
+.lector__indice li.h3 a .puntos { min-width: .6rem; }
+
+/* Toggle del índice en móvil */
+.lector__toggle {
+	display: none;
+	grid-column: 1;
+	justify-self: start;
+	background: #fdf6e3;
+	border: 1px solid rgba(0,0,0,.15);
+	border-radius: 4px;
+	padding: .45rem .9rem;
+	font-family: inherit;
+	font-size: .85rem;
+	color: #4a443b;
+	cursor: pointer;
+	transition: background 300ms ease-in-out;
+}
+.lector__toggle:hover { background: #f7efdc; }
+
+/* ===== Panel derecho ===== */
+.lector__panel {
+	grid-column: span 8;
+	position: relative;
+	min-width: 0;
+}
+
+/* Indicador de progreso (línea fina superior) */
+.lector__progreso {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background: rgba(0,0,0,.08);
+	z-index: 5;
+	pointer-events: none;
+}
+.lector__progreso-relleno {
+	height: 100%;
+	width: 0;
+	background: #830c0c;
+	transition: width 300ms ease-in-out;
+}
+
+/* ===== Visor con scroll-snap horizontal ===== */
+.lector__visor {
+	display: flex;
+	height: 80vh;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scroll-snap-type: x mandatory;
+	background: #fdf6e3;
+	border: 1px solid rgba(0,0,0,.06);
+	scrollbar-width: thin;
+	scrollbar-color: rgba(0,0,0,.25) transparent;
+}
+.lector__visor::-webkit-scrollbar { height: 8px; }
+.lector__visor::-webkit-scrollbar-thumb {
+	background: rgba(0,0,0,.2);
+	border-radius: 4px;
+}
+.lector__visor::-webkit-scrollbar-track { background: transparent; }
+
+/* ===== Slide (página) ===== */
+.lector__slide {
+	position: relative;
+	flex: 0 0 100%;
+	width: 100%;
+	height: 100%;
+	scroll-snap-align: start;
+	scroll-snap-stop: always;
+	padding: 3rem 2.5rem;
+	overflow-y: auto;
+	border-right: 1px solid rgba(0,0,0,.06);
+	font-size: 1.04rem;
+	line-height: 1.68;
+	color: #33302a;
+	text-align: justify;
+	hyphens: auto;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(0,0,0,.18) transparent;
+}
+
+/* El multicol vive en un wrapper de altura auto: si el contenido no cabe
+   en 2 columnas de 80vh, crece y la slide hace scroll vertical en vez de
+   generar una "columna fantasma" fuera del borde (bug de Chrome). */
+.lector__contenido {
+	column-count: 2;
+	column-gap: 2rem;
+	column-fill: balance;
+}
+.lector__slide::-webkit-scrollbar { width: 6px; }
+.lector__slide::-webkit-scrollbar-thumb {
+	background: rgba(0,0,0,.15);
+	border-radius: 3px;
+}
+
+.lector__slide h2 {
+	font-family: "Viga-Regular", cursive;
+	font-weight: 500;
+	font-size: 1.55rem;
+	line-height: 1.2;
+	margin: 0 0 .6em;
+	text-align: left;
+	break-after: avoid-column;
+	color: #26231e;
+}
+.lector__slide h3 {
+	font-family: "Viga-Regular", cursive;
+	font-weight: 500;
+	font-size: 1.14rem;
+	margin: 1.1em 0 .45em;
+	text-align: left;
+	break-after: avoid-column;
+	color: #4a443b;
+}
+.lector__slide p { margin: 0 0 .85em; }
+.lector__slide ul { margin: 0 0 .9em; padding-left: 1.2em; }
+.lector__slide li { margin-bottom: .3em; }
+.lector__slide strong { font-family: "Alegreya-Bold", Georgia, serif; }
+.lector__slide em { font-family: "Alegreya-Italic", Georgia, serif; }
+
+/* Primera letra tipo capital (toque de diario) */
+.lector__contenido > p:first-of-type::first-letter {
+	font-family: "Alegreya-Bold", Georgia, serif;
+	font-size: 2.9em;
+	line-height: .85;
+	float: left;
+	padding: .06em .08em 0 0;
+	color: #830c0c;
+}
+
+/* ===== Navegación (borde inferior) ===== */
+.lector__nav {
+	position: absolute;
+	bottom: 1.1rem;
+	right: 1.4rem;
+	display: flex;
+	align-items: center;
+	gap: .7rem;
+	z-index: 5;
+}
+.lector__nav button {
+	width: 2.4rem;
+	height: 2.4rem;
+	border-radius: 50%;
+	border: 1px solid rgba(0,0,0,.18);
+	background: rgba(253,246,227,.92);
+	color: #4a443b;
+	font-family: Georgia, serif;
+	font-size: 1.2rem;
+	line-height: 1;
+	cursor: pointer;
+	transition: background 300ms ease-in-out, color 300ms ease-in-out, opacity 300ms ease-in-out;
+}
+.lector__nav button:hover:not(:disabled) {
+	background: #830c0c;
+	border-color: #830c0c;
+	color: #fdf6e3;
+}
+.lector__nav button:disabled {
+	opacity: .3;
+	cursor: default;
+}
+.lector__contador {
+	font-size: .82rem;
+	letter-spacing: .12em;
+	color: #7a7264;
+	font-variant-numeric: tabular-nums;
+	min-width: 3.4em;
+	text-align: center;
+}
+
+/* [hidden] debe poder ocultar elementos con display propio (flex/block) */
+.lector__nav[hidden],
+.lector__toggle[hidden],
+.lector__indice[hidden] {
+	display: none;
+}
+
+/* Sin índice (contenido sin encabezados) */
+.lector--sin-indice .lector__indice { display: none; }
+.lector--sin-indice .lector__panel { grid-column: span 10; }
+
+/* ===== Móvil (<768px) ===== */
+@media (max-width: 767.98px) {
+	.lector {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+		padding: .75rem 1rem 2rem;
+	}
+	.lector__toggle { display: block; }
+	.lector__indice {
+		grid-column: 1;
+		position: static;
+		display: none;
+		background: #fdf6e3;
+		border: 1px solid rgba(0,0,0,.08);
+		padding: 1rem 1.1rem;
+	}
+	.lector__indice.lector__indice--abierto { display: block; }
+	.lector__panel { grid-column: 1; }
+	.lector__slide {
+		padding: 2rem 1.4rem 3.5rem;
+		font-size: 1.02rem;
+		text-align: left;
+	}
+	.lector__contenido { column-count: 1; }
+	.lector__slide h2 { font-size: 1.35rem; }
+	.lector__nav { bottom: .8rem; right: .9rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="demo-cabecera">
+	<h1>Demo — Lector: contenido en slides tipo diario</h1>
+	<p>Desliza horizontalmente (trackpad, botones <kbd>‹</kbd> <kbd>›</kbd> o teclas <kbd>←</kbd> <kbd>→</kbd>). El índice señala la sección visible. En móvil, el índice colapsa en el botón superior.</p>
+</header>
+
+<div class="lector" id="lector">
+
+	<button type="button" class="lector__toggle" id="lector-toggle" aria-expanded="false">☰ Índice</button>
+
+	<aside class="lector__indice" id="lector-indice" aria-label="Índice">
+		<span class="lector__indice-titulo">Índice</span>
+		<ol id="lector-indice-lista"></ol>
+	</aside>
+
+	<div class="lector__panel">
+		<div class="lector__progreso"><div class="lector__progreso-relleno" id="lector-progreso"></div></div>
+
+		<div class="lector__visor" id="lector-visor" tabindex="0" aria-label="Contenido paginado"></div>
+
+		<nav class="lector__nav" id="lector-nav" aria-label="Navegación de páginas">
+			<button type="button" id="lector-ant" aria-label="Página anterior">‹</button>
+			<span class="lector__contador" id="lector-contador">1 / 1</span>
+			<button type="button" id="lector-sig" aria-label="Página siguiente">›</button>
+		</nav>
+	</div>
+
+	<!-- Contenido de ejemplo: lo parte el JS en slides por cantidad de caracteres -->
+	<div id="lector-fuente">
+		<p>La siguiente es una nota de demostración para evaluar el modo lector: el texto se distribuye en páginas horizontales de dos columnas, con un índice de libro a la izquierda que sigue el avance de la lectura. El algoritmo no depende de los títulos: parte el contenido por cantidad de caracteres, siempre en la frontera entre bloques, de modo que ningún párrafo se corta por la mitad.</p>
+
+		<h2>El oficio de mirar</h2>
+		<p>Periodismo es, antes que nada, una disciplina de atención. Mirar durante el tiempo suficiente para que el mundo deje de comportarse como un decorado y empiece a revelar sus articulaciones. Esa demora voluntaria —esa insistencia en no cerrar el archivo demasiado pronto— es la primera herramienta del oficio, y también la más difícil de explicar en una era que premia la velocidad.</p>
+		<p>Durante más de una década, quienes trabajamos en redacciones presionadas por el minuto aprendimos a convivir con una contradicción: publicar antes o publicar mejor. La falsa dicotomía se deshace cuando uno entiende que la prisa no es lo opuesto de la precisión, sino su enemigo declarado. Una corrección mal leída cuesta más caro que una nota que llega tarde.</p>
+		<p>Hay algo también de artesanía en esto. El periodista de campo reconoce el momento en que una entrevista deja de ser una lista de preguntas y se convierte en conversación; reconoce el silencio que vale más que una respuesta. Son gestos pequeños, casi invisibles, que no aparecen en ninguna guía de estilo y que sin embargo sostienen el trabajo entero.</p>
+		<p>Conviene decirlo con crudeza: la información no se encuentra, se construye. Se construye con tiempo, con fuentes cuidadas, con la disciplina de volver sobre los propios supuestos. Y se construye también con una cierta humildad ante lo que aún no sabemos, esa zona vasta que los titulares suelen ocultar.</p>
+
+		<h2>Cronología de una transformación</h2>
+		<p>La historia reciente del oficio puede contarse como una sucesión de cambios técnicos que parecieron, cada uno en su momento, definitivos. Y ninguno lo fue. Lo que sí ocurrió fue una reconfiguración lenta de los hábitos: cómo se verifica, cómo se publica, cómo se financia, cómo se discute con el lector.</p>
+
+		<h3>Los primeros años</h3>
+		<p>En la primera fase, la novedad fue simplemente publicar en línea. Los portales heredaron la lógica del diario impreso —la pirámide invertida, el titular de urgencia— y la tradujeron a un soporte sin páginas ni tirajes. Fue una etapa de traducción, no de invención: se conservó el oficio y se cambió el continente.</p>
+		<p>Los lectores, por su parte, llegaron antes que las redacciones. Ya nadie esperaba a la edición de la mañana; la noticia ocurría y circulaba sin pedir permiso a ninguna rotativa. Aquel desajuste entre la velocidad de la audiencia y la lentitud de las instituciones marcó una década entera de discusiones sobre ética, errores y correcciones públicas.</p>
+
+		<h3>La década digital</h3>
+		<p>Luego vinieron las plataformas. Con ellas, una pregunta incómoda: si el canal deja de ser propio, ¿qué queda de la responsabilidad editorial? La respuesta práctica fue aprender a medir sin ser esclavos de la medición, una habilidad que todavía se ejerce a pulso en muchas redacciones.</p>
+		<p>También llegó la sobrecarga. Cuando todos publican todo el tiempo, el valor no está en tener la noticia sino en explicarla, contextualizarla, darle relieve. La exclusividad mutó: ya no consiste en llegar primero, sino en ser el único que explica por qué importa.</p>
+		<p>En paralelo, las herramientas se abarataron. Cámaras, editores, sistemas de publicación, analítica: todo se volvió accesible para una periodista independiente con una mesa y una conexión. La barrera de entrada se redujo; la responsabilidad, en cambio, se volvió más solitaria.</p>
+
+		<h2>Herramientas del oficio</h2>
+		<p>Conviene desconfiar de las listas de herramientas que prometen reemplazar el criterio. Aun así, hay un conjunto mínimo que hoy consideramos indispensable para cualquier reportería seria:</p>
+		<ul>
+			<li><strong>Verificación documental:</strong> pedir el papel antes que la opinión; contrastar fechas, montos y firmas en fuentes primarias.</li>
+			<li><strong>Archivo vivo:</strong> conservar entrevistas completas, no solo las citas que caben en la nota.</li>
+			<li><strong>Datos abiertos:</strong> series históricas, presupuestos, bases públicas: la memoria cuantitativa del territorio.</li>
+			<li><strong>Cuidado de fuentes:</strong> protocolos claros de seguridad y confidencialidad, especialmente en temas sensibles.</li>
+			<li><strong>Escritura precisa:</strong> verbos concretos, frases cortas, cero adorno donde basta una palabra exacta.</li>
+		</ul>
+		<p>Ninguna de estas herramientas es nueva; varias son antiguas como la profesión. Lo que cambió es el costo de omitirlas: en un ecosistema donde el error viaja más rápido que la corrección, la verificación dejó de ser una buena práctica para convertirse en la condición de supervivencia de la credibilidad.</p>
+		<p>Vale la pena detenerse en la última de la lista. La escritura precisa no es un asunto estético: es una herramienta de justicia. Nombrar bien una cosa —un desalojo, un retraso, una promesa incumplida— es el primer acto de equidad que una redacción puede ofrecer a quien la lee.</p>
+
+		<h2>Voces desde el terreno</h2>
+		<p>Los mejores insights de una reportería rara vez aparecen en el escritorio. Aparecen en la camioneta que sube al cerro, en la cola del consultorio, en la cocina de una casa donde nadie tenía previsto hablar con la prensa. El terreno corrige la teoría siempre que uno esté dispuesto a escuchar más de lo que piensa.</p>
+		<p>Una maestra de escuela rural resumió, en una frase, lo que tres meses de trabajo de campo no lograron: <em>«Aquí no falta información, falta que alguien la junte y la cuente como es.»</em> Esa paciente costura entre hechos dispersos es, al final, lo que hacemos.</p>
+		<p>También desde el terreno llegan los límites. No toda historia se puede contar completa el primer día; no toda fuente está en condiciones de hablar. Aprender a esperar —sin confundir espera con abandono— forma parte de la ética del oficio tanto como la firmeza.</p>
+		<p>Y llega, por supuesto, el humor. El humor de quienes sostienen situaciones difíciles y todavía encuentran una manera de mirarlas de lado. Es un humor sobrio, sin crueldad, que suele decir más verdad que un informe de trescientas páginas.</p>
+
+		<h2>Lo que viene</h2>
+		<p>El futuro cercano del periodismo probablemente no se decida por una tecnología singular, sino por una suma de decisiones pequeñas: cómo se trata a las fuentes, cómo se corrige en público, cómo se reparte el tiempo entre lo urgente y lo importante. Nada de eso es espectacular; todo eso es estructural.</p>
+
+		<h3>Escritura y datos</h3>
+		<p>La convergencia entre narrativa y análisis seguirá profundizándose. Contar con datos ya no es un género aparte: es una capa de rigor que puede aplicarse a cualquier nota, desde un presupuesto comunal hasta una investigación de largo aliento. La pregunta dejó de ser «¿esto es periodismo de datos?» para volverse «¿qué aportan los datos a esta historia?».</p>
+		<p>Del otro lado, la automatización liberará horas de tarea repetitiva —transcripción, tabulación, detección de patrones— pero no liberará el juicio. La máquina puede señalar una anomalía; decidir si esa anomalía es noticia sigue siendo una responsabilidad humana, con nombre y apellido.</p>
+		<p>También habrá que redefinir la relación con la audiencia. No como «tráfico» ni como «comunidad» en abstracto, sino como lectores concretos con quienes se sostiene un diálogo: cartas, correcciones, sesiones abiertas, periodismo que explica sus propios métodos. La transparencia del proceso se vuelve, cada año, parte del producto.</p>
+
+		<h2>Nota final</h2>
+		<p>Si algo enseña este recorrido es que el oficio sobrevive a sus herramientas porque no es, en el fondo, una herramienta: es una manera de estar frente al mundo con paciencia y escepticismo a partes iguales. Las plataformas cambiarán otra vez; los formatos mutarán; la demanda de atención seguirá siendo feroz.</p>
+		<p>Lo que quedará —lo que siempre queda— es la pregunta de siempre, formulada con la misma seriedad de hace un siglo: <strong>¿es cierto, y cómo lo sabemos?</strong> Mientras alguien siga haciéndola en voz alta, habrá periodismo. El resto es detalle, y el detalle, como sabemos, también es noticia.</p>
+	</div>
+
+</div>
+
+<script>
+(function () {
+	'use strict';
+
+	/* ===== Configuración ===== */
+	var LIMITE = 1900; // caracteres aproximados por slide (ajustable)
+
+	var lector = document.getElementById('lector');
+	var fuente = document.getElementById('lector-fuente');
+	var visor = document.getElementById('lector-visor');
+	var lista = document.getElementById('lector-indice-lista');
+	var indice = document.getElementById('lector-indice');
+	var progreso = document.getElementById('lector-progreso');
+	var contador = document.getElementById('lector-contador');
+	var btnAnt = document.getElementById('lector-ant');
+	var btnSig = document.getElementById('lector-sig');
+	var nav = document.getElementById('lector-nav');
+	var toggle = document.getElementById('lector-toggle');
+
+	if (!fuente || !visor) { return; }
+
+	function esEncabezado(el) { return /^H[1-6]$/.test(el.tagName); }
+
+	function slug(texto) {
+		return (texto || '')
+			.toLowerCase()
+			.normalize('NFD')
+			.replace(/[\u0300-\u036f]/g, '')
+			.replace(/[^a-z0-9]+/g, '-')
+			.replace(/^-+|-+$/g, '') || 'seccion';
+	}
+
+	/* ===== 1. Partir por cantidad de caracteres =====
+	   Corta siempre en frontera de bloque; nunca parte un párrafo.
+	   Regla anti-huérfanos: un encabezado no cierra una slide. */
+	var bloques = Array.prototype.slice.call(fuente.children);
+	var grupos = [];
+	var actual = [];
+	var chars = 0;
+
+	function cerrarSlide() {
+		if (!actual.length) { return; }
+		var ultimo = actual[actual.length - 1];
+		if (actual.length > 1 && esEncabezado(ultimo)) {
+			// Encabezado huérfano al final: pasa al inicio de la próxima slide.
+			actual.pop();
+			grupos.push(actual);
+			actual = [ultimo];
+			chars = ultimo.textContent.length;
+		} else {
+			grupos.push(actual);
+			actual = [];
+			chars = 0;
+		}
+	}
+
+	bloques.forEach(function (bloque) {
+		var len = (bloque.textContent || '').length;
+		var hayContenido = actual.some(function (b) { return !esEncabezado(b); });
+		if (actual.length && hayContenido && chars + len > LIMITE) {
+			cerrarSlide();
+		}
+		actual.push(bloque);
+		chars += len;
+	});
+	if (actual.length) { grupos.push(actual); }
+
+	/* ===== 2. Render de slides ===== */
+	var slides = grupos.map(function (grupo, i) {
+		var seccion = document.createElement('section');
+		seccion.className = 'lector__slide';
+		seccion.dataset.idx = String(i);
+		var contenido = document.createElement('div');
+		contenido.className = 'lector__contenido';
+		grupo.forEach(function (b) { contenido.appendChild(b); });
+		seccion.appendChild(contenido);
+		visor.appendChild(seccion);
+		return seccion;
+	});
+	fuente.parentNode.removeChild(fuente);
+
+	/* ===== 3. Encabezados + índice ===== */
+	var encabezados = [];
+	var usados = {};
+	slides.forEach(function (slide, i) {
+		Array.prototype.forEach.call(slide.querySelectorAll('h2, h3'), function (h) {
+			var base = slug(h.textContent);
+			var id = base;
+			var n = 2;
+			while (usados[id] || document.getElementById(id)) { id = base + '-' + n++; }
+			usados[id] = true;
+			h.id = id;
+			encabezados.push({ el: h, slide: i, nivel: h.tagName.toLowerCase() });
+		});
+	});
+
+	if (encabezados.length) {
+		encabezados.forEach(function (item) {
+			var li = document.createElement('li');
+			li.className = item.nivel;
+			var a = document.createElement('a');
+			a.href = '#' + item.el.id;
+			a.dataset.slide = String(item.slide);
+			a.dataset.target = item.el.id;
+
+			var txt = document.createElement('span');
+			txt.className = 'txt';
+			txt.textContent = item.el.textContent;
+
+			var puntos = document.createElement('span');
+			puntos.className = 'puntos';
+
+			var num = document.createElement('span');
+			num.className = 'num';
+			num.textContent = String(item.slide + 1);
+
+			a.appendChild(txt);
+			a.appendChild(puntos);
+			a.appendChild(num);
+			li.appendChild(a);
+			lista.appendChild(li);
+		});
+	} else {
+		lector.classList.add('lector--sin-indice');
+		indice.setAttribute('hidden', '');
+		toggle.setAttribute('hidden', '');
+	}
+
+	/* ===== 4. Estado: progreso, contador, botones ===== */
+	var actualIdx = 0;
+	var total = slides.length;
+
+	function activar(i) {
+		actualIdx = i;
+		contador.textContent = (i + 1) + ' / ' + total;
+		progreso.style.width = ((i + 1) / total * 100) + '%';
+		btnAnt.disabled = (i === 0);
+		btnSig.disabled = (i === total - 1);
+	}
+
+	if (total < 2) {
+		nav.setAttribute('hidden', '');
+		progreso.parentNode.setAttribute('hidden', '');
+	}
+	activar(0);
+
+	function irA(i) {
+		i = Math.max(0, Math.min(i, total - 1));
+		visor.scrollTo({ left: i * visor.clientWidth, behavior: 'smooth' });
+	}
+
+	/* ===== 5. Observadores ===== */
+	if ('IntersectionObserver' in window) {
+		// Slide visible → progreso + contador
+		var obsSlide = new IntersectionObserver(function (entries) {
+			entries.forEach(function (e) {
+				if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+					activar(Number(e.target.dataset.idx));
+				}
+			});
+		}, { root: visor, threshold: [0.5] });
+		slides.forEach(function (s) { obsSlide.observe(s); });
+
+		// Encabezados visibles → primer item en orden de documento.
+		// Se mantiene un conjunto de visibles: la banda es ancha porque las
+		// slides no hacen scroll vertical salvo que el contenido desborde.
+		var visibles = new Set();
+		var suprimirHasta = 0;
+
+		function marcarActivo(id) {
+			var previo = lista.querySelector('a.is-active');
+			if (previo && previo.dataset.target === id) { return; }
+			if (previo) { previo.classList.remove('is-active'); }
+			var a = lista.querySelector('a[data-target="' + id + '"]');
+			if (a) { a.classList.add('is-active'); }
+		}
+
+		var obsHead = new IntersectionObserver(function (entries) {
+			entries.forEach(function (e) {
+				if (e.isIntersecting) {
+					visibles.add(e.target);
+				} else {
+					visibles.delete(e.target);
+				}
+			});
+			if (Date.now() < suprimirHasta) { return; }
+			for (var i = 0; i < encabezados.length; i++) {
+				if (visibles.has(encabezados[i].el)) {
+					marcarActivo(encabezados[i].el.id);
+					break;
+				}
+			}
+		}, { root: visor, rootMargin: '-8% 0px -15% 0px' });
+		encabezados.forEach(function (item) { obsHead.observe(item.el); });
+
+		// Exponer para el click del índice (suprime la actualización 800ms).
+		lector._suprimirToc = function (ms) { suprimirHasta = Date.now() + ms; };
+	}
+
+	/* ===== 6. Controles ===== */
+	btnAnt.addEventListener('click', function () { irA(actualIdx - 1); });
+	btnSig.addEventListener('click', function () { irA(actualIdx + 1); });
+
+	document.addEventListener('keydown', function (e) {
+		if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) { return; }
+		var t = e.target;
+		if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) { return; }
+		if (e.key === 'ArrowRight') { e.preventDefault(); irA(actualIdx + 1); }
+		if (e.key === 'ArrowLeft') { e.preventDefault(); irA(actualIdx - 1); }
+	});
+
+	lista.addEventListener('click', function (e) {
+		var a = e.target.closest('a');
+		if (!a) { return; }
+		e.preventDefault();
+		var idx = Number(a.dataset.slide);
+		irA(idx);
+
+		var target = document.getElementById(a.dataset.target);
+		if (target) {
+			var slide = slides[idx];
+			setTimeout(function () {
+				var top = target.offsetTop;
+				var sTop = slide.scrollTop;
+				var sH = slide.clientHeight;
+				if (top < sTop + 40 || top > sTop + sH - 90) {
+					slide.scrollTo({ top: Math.max(0, top - 28), behavior: 'smooth' });
+				}
+			}, 350);
+		}
+
+		var previo = lista.querySelector('a.is-active');
+		if (previo) { previo.classList.remove('is-active'); }
+		a.classList.add('is-active');
+		if (lector._suprimirToc) { lector._suprimirToc(800); }
+
+		if (window.matchMedia('(max-width: 767.98px)').matches) {
+			indice.classList.remove('lector__indice--abierto');
+			toggle.setAttribute('aria-expanded', 'false');
+		}
+	});
+
+	/* ===== 7. Toggle del índice en móvil ===== */
+	toggle.addEventListener('click', function () {
+		var abierto = indice.classList.toggle('lector__indice--abierto');
+		toggle.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+	});
+})();
+</script>
+
+</body>
+</html>

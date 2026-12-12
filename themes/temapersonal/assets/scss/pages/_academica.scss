@@ -1,0 +1,44 @@
+/*///////////////////////////
+/// PÁGINA EXPERIENCIA ACADÉMICA
+///////////////////////////*/
+
+/* CURSOS Y CAPACITACIONES */
+
+// importación mixins
+@use '../abstracts/mixins' as mixins;
+
+// importo variables
+@use '../abstracts/variables' as vars;
+
+
+
+
+.cursos {
+    background-color: brown;
+    border-radius: 5px;
+    border: 1px solid black;
+    padding: 15px;
+    margin-top: 20px;
+    font-size: large;
+
+
+
+    & p {
+        font-family: vars.$fuente--cursos; 
+    }
+
+    &__institucion, &__fecha, &__detalle {
+        font-weight: bold;
+        text-transform: uppercase;
+        color: burlywood;
+    }
+
+}
+
+
+.sticky-top {
+	position: -webkit-sticky;
+	position: sticky;
+	top: 0;
+	align-self: start;
+}

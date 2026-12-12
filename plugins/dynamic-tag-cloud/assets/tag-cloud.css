@@ -1,0 +1,61 @@
+/* CSS */
+/* Dynamic Tag Cloud - layout. No dependencies. */
+
+.dtc-widget {
+	position: relative;
+	overflow: hidden;
+	margin: 0 auto;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.dtc-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/* After JS moves the links into the stage, hide the static list. */
+.dtc-ready .dtc-list {
+	display: none;
+}
+
+.dtc-stage {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.dtc-tag {
+	position: absolute;
+	left: 0;
+	top: 0;
+	transform-origin: 0 0;
+	white-space: nowrap;
+	font-family: Impact, "Arial Black", sans-serif;
+	text-decoration: none;
+	pointer-events: auto;
+	will-change: transform, opacity;
+}
+
+.dtc-tag:hover,
+.dtc-tag:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 5px;
+}
+
+/* Keeps the highlight while the sphere rotates the tag to the front. */
+.dtc-tag.dtc-focused {
+	outline: 2px solid currentColor;
+	outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dtc-tag {
+		will-change: auto;
+	}
+}
+
+.dtc-ready a, .dtc-tag a {
+	color:white;
+}

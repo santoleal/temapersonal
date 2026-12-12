@@ -1,0 +1,83 @@
+// importación mixins
+@use '../abstracts/mixins' as mixins;
+
+// importo variables
+@use '../abstracts/variables' as vars;
+
+
+
+
+
+footer {
+    // font-family: $fuente--titulo;
+    font-size: medium;
+    padding: 20px;
+    text-transform: uppercase;
+    font-weight: bolder;
+
+    & .promocion {
+    text-transform: none;
+    }
+
+    & .codigo {
+    text-transform: uppercase;
+    font-family: Arial, vars.$fuente--parrafo;
+    font-size: x-large;
+    color: yellow;
+    }
+
+    
+    & .site-info {
+        text-align: center;
+        height: 85px;
+        background-image: url(../img/logo-contesys-web.png);
+        background-repeat: no-repeat;
+        background-size: contain;
+        transition: all 0.5s;
+        display: flex;
+        margin: 10px 0px;
+        background-position-x: right;
+        background-position-y: top;
+        background-size: 75px;
+        align-items: end;
+        flex-wrap: wrap;
+        align-content: space-around;
+        padding-right: 150px;
+        font-size: xx-small;
+        
+        &:hover{
+            background-position-y: center;
+            background-size: 120px;
+        }
+
+        & a {
+            color: white;
+            text-decoration: none;
+            
+
+            &:hover{
+                color: #20d9e5;
+            }
+        
+        & .empresa {
+            text-shadow: 0cap;
+
+            &__1:hover {
+                color: #e0ff00;
+                text-decoration: overline;
+                }
+            &__2 {
+                text-transform: none;
+            
+                &:hover{
+                color: rgb(136, 255, 0);
+                 }
+                }
+            }    
+       
+        
+        
+        }
+
+    }
+}

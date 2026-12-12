@@ -1,0 +1,46 @@
+/* HEADER - NAVEGACIÓN */ 
+
+// importación mixins
+@use '../abstracts/mixins' as mixins;
+
+// importo variables
+@use '../abstracts/variables' as vars;
+
+
+
+.logo {
+    margin: auto !important;
+    text-align: center;
+}
+
+.navegacion {
+    border: 1px solid;
+    margin: 0 1px;
+    text-transform: uppercase;
+    border-image: linear-gradient(183deg, rgb(0 0 0 / 1%), #0000000d) 1;
+
+    & a:hover {
+        @include mixins.nav--destacado;
+    }
+
+    & a:active {
+        background-color: aquamarine;
+    }
+
+    /*& a:active {
+        @each $pagina in $paginas {
+            @include nav--destacado;
+        }
+    }*/
+
+}
+
+
+.barrasuperior {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 100;
+}
+

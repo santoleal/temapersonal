@@ -1,0 +1,45 @@
+/*///////////////////////////
+/// PÁGINA PRINCIPAL
+///////////////////////////*/
+/// 
+/// 
+
+
+
+.portada-wrapper {
+    display: flex;
+    flex-direction: row;        /* en pantallas grandes, en fila */
+    justify-content: space-between; /* separa los aside a los extremos */
+    width: 100%;
+    flex-wrap: nowrap;          /* evita que se envuelvan en pantallas grandes */
+    position: relative;         /* por si necesitas posicionamiento relativo */
+  
+  }
+
+  
+  /* En pantallas pequeñas, apila en columna */
+@media(max-width: 768px) {
+    .portada-wrapper {
+      flex-direction: column;
+    }
+  }
+
+
+  .portada-wrapper > aside {
+    flex: 1;
+    min-width: 250px; /* ajusta según prefieras */
+    box-sizing: border-box;
+  }
+
+
+  .portada-derecha {
+    order: 2; /* lo pone en la derecha en pantallas grandes */
+    flex: 1;
+    margin: 10px;
+  }
+  
+  .portada-izquierda {
+    order: 1; /* lo pone en la izquierda en pantallas grandes */
+    flex: 1;
+    margin: 10px;
+  }

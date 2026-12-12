@@ -1,0 +1,416 @@
+/*///////////////////////////
+/// LECTOR (single post): contenido en slides horizontales tipo diario.
+/// Índice de libro pegajoso + visor con scroll-snap + progreso/contador.
+/////////////////////////*/
+
+// importo variables
+@use '../abstracts/variables' as vars;
+
+$acento: vars.$nav--destacado--fondo; // #830c0c
+$papel: #fdf6e3;
+$papel--hover: #f7efdc;
+$tinta: #33302a;
+$tinta--suave: #4a443b;
+$tinta--tenue: #8a7f70;
+
+/* ===== Grid general: 10 columnas (índice 2 + contenido 8) ===== */
+
+.lector.entradas {
+	max-width: none; // anula la medida de lectura (46rem) de .entradas
+	margin-top: 0;
+	display: grid;
+	grid-template-columns: repeat(10, 1fr);
+	gap: 2rem;
+	padding: 0;
+	font-size: inherit;
+}
+
+// Si el JS no corre, el contenido fuente ocupa todo el ancho sin partir.
+#lector-fuente {
+	grid-column: 1 / -1;
+}
+
+// Contenido vacío: no se muestra el modo lector.
+.lector--vacio {
+	display: none;
+}
+
+/* ===== Índice izquierdo (sticky) ===== */
+
+.lector__indice {
+	grid-column: span 2;
+	position: sticky;
+	top: 9rem; // header fijo (8.7rem) + margen
+	align-self: start;
+	font-size: .82rem;
+	line-height: 1.45;
+}
+
+.lector__indice-titulo {
+	display: block;
+	font-family: vars.$fuente--titulo;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: .18em;
+	font-size: .68rem;
+	color: $tinta--tenue;
+	margin-bottom: .8rem;
+}
+
+.lector__indice ol {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.lector__indice li {
+	margin: 0 0 .5rem;
+	// neutraliza .h2/.h3 de Bootstrap: los <li> del índice llevan la clase
+	// de su nivel y Bootstrap les impondría su propia escala tipográfica.
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+.lector__indice a {
+	display: flex;
+	align-items: baseline;
+	gap: .4rem;
+	color: $tinta--suave;
+	text-decoration: none;
+	transition: color 300ms ease-in-out;
+}
+
+.lector__indice a .txt {
+	flex: 0 1 auto;
+	transition: font-weight 300ms ease-in-out;
+}
+
+.lector__indice a .puntos {
+	flex: 1 1 auto;
+	min-width: 1.2rem;
+	border-bottom: 1px dotted rgb(0 0 0 / 35%);
+	transform: translateY(-.3em);
+}
+
+.lector__indice a .num {
+	flex: 0 0 auto;
+	font-variant-numeric: tabular-nums;
+	color: $tinta--tenue;
+	font-size: .78rem;
+	transition: color 300ms ease-in-out;
+}
+
+.lector__indice a:hover {
+	color: $acento;
+}
+
+.lector__indice a.is-active {
+	color: $acento;
+	font-family: vars.$fuente--lectura;
+	font-weight: bold;
+}
+
+.lector__indice a.is-active .num {
+	color: $acento;
+}
+
+.lector__indice li.h3 a .txt {
+	padding-left: .9rem;
+	font-size: .93em;
+}
+
+.lector__indice li.h3 a .puntos {
+	min-width: .6rem;
+}
+
+/* ===== Toggle del índice en móvil ===== */
+
+.lector__toggle {
+	display: none;
+	grid-column: 1;
+	justify-self: start;
+	background: $papel;
+	border: 1px solid rgb(0 0 0 / 15%);
+	border-radius: 4px;
+	padding: .45rem .9rem;
+	font-family: inherit;
+	font-size: .85rem;
+	color: $tinta--suave;
+	cursor: pointer;
+	transition: background 300ms ease-in-out;
+
+	&:hover {
+		background: $papel--hover;
+	}
+}
+
+/* ===== Panel derecho ===== */
+
+.lector__panel {
+	grid-column: span 8;
+	position: relative;
+	min-width: 0;
+}
+
+/* Indicador de progreso (línea fina superior) */
+
+.lector__progreso {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background: rgb(0 0 0 / 8%);
+	z-index: 5;
+	pointer-events: none;
+}
+
+.lector__progreso-relleno {
+	height: 100%;
+	width: 0;
+	background: $acento;
+	transition: width 300ms ease-in-out;
+}
+
+/* ===== Visor con scroll-snap horizontal ===== */
+
+.lector__visor {
+	display: flex;
+	height: 80vh;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scroll-snap-type: x mandatory;
+	background: $papel;
+	border: 1px solid rgb(0 0 0 / 6%);
+	scrollbar-width: thin;
+	scrollbar-color: rgb(0 0 0 / 25%) transparent;
+
+	&::-webkit-scrollbar {
+		height: 8px;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background: rgb(0 0 0 / 20%);
+		border-radius: 4px;
+	}
+
+	&::-webkit-scrollbar-track {
+		background: transparent;
+	}
+}
+
+/* ===== Slide (página) ===== */
+
+.lector__slide {
+	position: relative;
+	flex: 0 0 100%;
+	width: 100%;
+	height: 100%;
+	scroll-snap-align: start;
+	scroll-snap-stop: always;
+	padding: 3rem 2.5rem;
+	overflow-y: auto;
+	border-right: 1px solid rgb(0 0 0 / 6%);
+	font-size: 1.04rem;
+	line-height: 1.68;
+	color: $tinta;
+	text-align: justify;
+	hyphens: auto;
+	scrollbar-width: thin;
+	scrollbar-color: rgb(0 0 0 / 18%) transparent;
+
+	&::-webkit-scrollbar {
+		width: 6px;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background: rgb(0 0 0 / 15%);
+		border-radius: 3px;
+	}
+
+	h2 {
+		font-family: vars.$fuente--titulo;
+		font-weight: 500;
+		font-size: 1.55rem;
+		line-height: 1.2;
+		margin: 0 0 .6em;
+		text-align: left;
+		break-after: avoid-column;
+		color: #26231e;
+	}
+
+	h3 {
+		font-family: vars.$fuente--titulo;
+		font-weight: 500;
+		font-size: 1.14rem;
+		margin: 1.1em 0 .45em;
+		text-align: left;
+		break-after: avoid-column;
+		color: $tinta--suave;
+	}
+
+	p {
+		margin: 0 0 .85em;
+	}
+
+	ul,
+	ol {
+		margin: 0 0 .9em;
+		padding-left: 1.2em;
+	}
+
+	li {
+		margin-bottom: .3em;
+	}
+
+	strong {
+		font-family: vars.$fuente--lectura;
+		font-weight: bold;
+	}
+
+	em {
+		font-family: vars.$fuente--lectura;
+		font-style: italic;
+	}
+
+	// bloques del tema que no deben partirse dentro de una columna
+	:is(.nota, .pasos, pre, figure, table, blockquote, .wp-block-quote) {
+		break-inside: avoid;
+	}
+}
+
+/* El multicol vive en un wrapper de altura auto: si el contenido no cabe
+   en 2 columnas de 80vh, crece y la slide hace scroll vertical en vez de
+   generar una "columna fantasma" fuera del borde (bug de Chrome). */
+
+.lector__contenido {
+	column-count: 2;
+	column-gap: 2rem;
+	column-fill: balance;
+
+	// Primera letra tipo capital (toque de diario).
+	> p:first-of-type::first-letter {
+		font-family: vars.$fuente--lectura;
+		font-weight: bold;
+		font-size: 2.9em;
+		line-height: .85;
+		float: left;
+		padding: .06em .08em 0 0;
+		color: $acento;
+	}
+}
+
+/* ===== Navegación (borde inferior) ===== */
+
+.lector__nav {
+	position: absolute;
+	bottom: 1.1rem;
+	right: 1.4rem;
+	display: flex;
+	align-items: center;
+	gap: .7rem;
+	z-index: 5;
+
+	button {
+		width: 2.4rem;
+		height: 2.4rem;
+		border-radius: 50%;
+		border: 1px solid rgb(0 0 0 / 18%);
+		background: rgb(253 246 227 / 92%);
+		color: $tinta--suave;
+		font-family: Georgia, serif;
+		font-size: 1.2rem;
+		line-height: 1;
+		cursor: pointer;
+		transition: background 300ms ease-in-out, color 300ms ease-in-out, opacity 300ms ease-in-out;
+
+		&:hover:not(:disabled) {
+			background: $acento;
+			border-color: $acento;
+			color: $papel;
+		}
+
+		&:disabled {
+			opacity: .3;
+			cursor: default;
+		}
+	}
+}
+
+.lector__contador {
+	font-size: .82rem;
+	letter-spacing: .12em;
+	color: #7a7264;
+	font-variant-numeric: tabular-nums;
+	min-width: 3.4em;
+	text-align: center;
+}
+
+// [hidden] debe poder ocultar elementos con display propio (flex/block):
+// sin esto, el atributo hidden del JS queda anulado por display:flex.
+.lector__nav[hidden],
+.lector__toggle[hidden],
+.lector__indice[hidden] {
+	display: none;
+}
+
+/* Sin índice (contenido sin encabezados) */
+
+.lector--sin-indice .lector__indice {
+	display: none;
+}
+
+.lector--sin-indice .lector__panel {
+	grid-column: span 10;
+}
+
+/* ===== Móvil (<768px) ===== */
+
+@media (max-width: 767.98px) {
+	.lector.entradas {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+		padding: 0;
+	}
+
+	.lector__toggle {
+		display: block;
+	}
+
+	.lector__indice {
+		grid-column: 1;
+		position: static;
+		display: none;
+		background: $papel;
+		border: 1px solid rgb(0 0 0 / 8%);
+		padding: 1rem 1.1rem;
+
+		&.lector__indice--abierto {
+			display: block;
+		}
+	}
+
+	.lector__panel {
+		grid-column: 1;
+	}
+
+	.lector__slide {
+		padding: 2rem 1.4rem 3.5rem;
+		font-size: 1.02rem;
+		text-align: left;
+	}
+
+	.lector__contenido {
+		column-count: 1;
+	}
+
+	.lector__slide h2 {
+		font-size: 1.35rem;
+	}
+
+	.lector__nav {
+		bottom: .8rem;
+		right: .9rem;
+	}
+}
